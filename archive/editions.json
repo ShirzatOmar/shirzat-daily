@@ -1,5 +1,138 @@
 [
   {
+    "date": "2026-12-31",
+    "headline": "教机器人拣货，哪种训练数据值得买？",
+    "intro": "货架上摆着一排商品，机器人得拿对其中一件，稳稳放进篮子。高德团队用约 200 条真机示范训练它，120 次测试成功了 99 次。加上约 1000 条仿真示范后，成功了 115 次。多出来的 16 次，值多少采集费？",
+    "issue": "第 002 期",
+    "stories": [
+      {
+        "title": "普渡宣布融资约 1.5 亿美元，六条产品线能共用一支售后队伍吗？",
+        "actor": "普渡机器人",
+        "source": "Humanoids Daily",
+        "byline": "Pontus Armini",
+        "deep": true,
+        "group": 1,
+        "section": "机器人产品与商业落地",
+        "teaser": "普渡 · 六条产品线能共用多少售后能力？",
+        "hint": "投资公告把增资和老股转让分开列明，也披露了普渡的收入和亏损。"
+      },
+      {
+        "title": "纬钛把微型相机装进五个指尖，记录人拧瓶盖时怎么补力",
+        "actor": "纬钛机器人 · 李瑞",
+        "source": "IT之家",
+        "byline": "浩渺",
+        "deep": false,
+        "group": 1,
+        "section": "机器人产品与商业落地"
+      },
+      {
+        "title": "速腾聚创推出 SC1 空间相机，采集员能省下逐帧对图的工夫",
+        "actor": "速腾聚创（RoboSense）",
+        "source": "量子位",
+        "byline": "杰西卡",
+        "deep": false,
+        "group": 1,
+        "section": "机器人产品与商业落地"
+      },
+      {
+        "title": "高德开放仿真数据定制咨询，拣货实验给出三组对照",
+        "actor": "高德 · ABot-Sim 团队",
+        "source": "量子位 · 高德供稿",
+        "byline": "量子位的朋友们",
+        "deep": true,
+        "group": 2,
+        "section": "具身智能与前沿技术",
+        "teaser": "高德 · 120 次拣货，多成功了 16 次",
+        "hint": "真机和仿真示范各有用处。把训练集摊开，才能看清多出来的 16 次成功花了什么代价。"
+      },
+      {
+        "title": "Vesoma 让宇树 G1 自学接球，还试了让机器人自己收拾练习场",
+        "actor": "Vesoma",
+        "source": "Humanoids Daily",
+        "byline": "Pontus Armini",
+        "deep": false,
+        "group": 2,
+        "section": "具身智能与前沿技术"
+      },
+      {
+        "title": "APPSO 用 MAGI-2.5 做跨年短片，90 秒成片用了五组镜头",
+        "actor": "Sand.ai（三呆科技）",
+        "source": "爱范儿 · APPSO",
+        "byline": "张子豪、单玉喆",
+        "deep": true,
+        "group": 3,
+        "section": "AI、大模型与智能体",
+        "teaser": "MAGI-2.5 · 一条 90 秒短片怎么算钱？",
+        "hint": "一次生成的价格容易查。给客户换个商品颜色，才看得清返工要花多少钱。"
+      },
+      {
+        "title": "面壁 MiniCPM-o 5.5 盯着行李转盘，等指定箱子出现才开口",
+        "actor": "面壁智能 · OpenBMB",
+        "source": "爱范儿 · APPSO",
+        "byline": "张子豪、单玉喆",
+        "deep": false,
+        "group": 3,
+        "section": "AI、大模型与智能体"
+      },
+      {
+        "title": "千问 Qwen-Image-3.5 一次可用十张参考图，输入也计费",
+        "actor": "阿里巴巴千问团队",
+        "source": "千问技术博客",
+        "byline": "Qwen Team",
+        "deep": false,
+        "group": 3,
+        "section": "AI、大模型与智能体"
+      },
+      {
+        "title": "中国电信开源 Xing4.1-Flash，部署预算得看总参数",
+        "actor": "中国电信星辰 AGI 实验室",
+        "source": "IT之家",
+        "byline": "故渊",
+        "deep": false,
+        "group": 3,
+        "section": "AI、大模型与智能体"
+      },
+      {
+        "title": "SaaStr 让 8 个智能体评软件，同一款客服工具的得分差了 25 分",
+        "actor": "SaaStr · Jason Lemkin",
+        "source": "SaaStr",
+        "byline": "Jason Lemkin",
+        "deep": true,
+        "group": 4,
+        "section": "创业项目与商业模式",
+        "teaser": "Ask10K · 为什么同一款客服工具能差 25 分？",
+        "hint": "每次 0.99 美元看似一眼就懂，采购方还得看清用户不再回复时怎么算。"
+      },
+      {
+        "title": "Strict 开放远程桌面，帮开发者处理无人值守的 Mac 弹窗",
+        "actor": "Strict 开发团队",
+        "source": "Strict 工程博客",
+        "byline": "jjeremycai（Show HN 发帖人）",
+        "deep": false,
+        "group": 4,
+        "section": "创业项目与商业模式"
+      },
+      {
+        "title": "SwitchBot 画框让记者把涂鸦挂上墙，月费却难说服她",
+        "actor": "SwitchBot",
+        "source": "The Verge",
+        "byline": "Sheena Vasani",
+        "deep": false,
+        "group": 5,
+        "section": "今日有趣发现"
+      },
+      {
+        "title": "Computer, Please 把注册藏进了第一次连接",
+        "actor": "Computer, Please 项目组",
+        "source": "Computer, Please 项目页",
+        "byline": "",
+        "deep": false,
+        "group": 5,
+        "section": "今日有趣发现"
+      }
+    ]
+  },
+  {
     "date": "2026-12-30",
     "headline": "机器人进了工厂，谁在为它买单？",
     "intro": "小米在汽车工厂折料箱，元点在幼儿园帮老师拍摄，极飞把农用无人机按年出租。三家公司要回答的问题各不相同。换个工位要调多久？老师每天要给机器充几次电？农户一年能用满多少小时？",
