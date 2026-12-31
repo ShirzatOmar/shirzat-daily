@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GjWspIxY0BB2CCnV5x0j+tF9BMwkl0EBAUaoFhriFCA='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>历史归档 · Shirzat Daily</title><style>:root{--paper:#f8f6f0;--ink:#103e36;--green:#0b433a;--muted:#4d695f;--red:#b53e25;--rule:#b8c7be;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{color:var(--ink);background:var(--paper);margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+[hidden]{display:none!important}a{color:inherit;text-decoration:none}button,select,input{font:inherit;color:inherit;background:none;border:0;border-radius:0}button,select,summary{cursor:pointer}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}li{list-style:none}
+a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c95433;outline-offset:4px}
+.wrap{width:min(1150px,90%);margin:auto}
+header,nav,.logo,nav a,.line,.row,.cta,.meta,.foot,.filter,.search,.numbers,.actions,.topics a,.back,.date,.folio,.unithead{display:flex;align-items:center}
+header{border-block:4px solid var(--green);border-bottom-width:1px;justify-content:space-between;gap:10px;margin-top:22px;padding:17px 0}
+.logo{gap:11px;white-space:nowrap}.mark{width:46px}.word{font:700 clamp(35px,4.1vw,50px)/1 var(--serif);letter-spacing:-.05em}
+.logo small{font-size:15px;font-weight:600;align-self:end;letter-spacing:.13em;margin-left:6px}
+nav{gap:32px}nav a{position:relative;min-height:44px;gap:7px;font-size:15px;white-space:nowrap;font-weight:550}
+nav [aria-current]:after{position:absolute;content:'';bottom:0;height:3px;left:0;right:0;background:var(--red)}
+.hero{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:4.5%;padding:clamp(28px,3vw,45px) 0 clamp(32px,3.5vw,48px)}
+.print{display:block;width:100%;height:auto;max-height:420px}
+.meta,.date,.numbers{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;gap:14px;flex-wrap:wrap}
+.meta b,.date b{color:var(--red);font-weight:650}.meta time,.date time{border-left:1px solid var(--rule);padding-left:14px}
+h1{font:700 clamp(39px,4.25vw,62px)/1.26 var(--serif);letter-spacing:-.025em;text-wrap:balance;margin:18px 0}
+.hero p,.descrip{color:#38574e;line-height:1.9;max-width:32em;font-size:16px}
+.actions{gap:22px;margin-top:25px;flex-wrap:wrap}.cta{background:var(--green);color:white;justify-content:center;gap:22px;border-radius:5px;font-weight:550;padding:11px 22px;min-height:48px}.arr{display:inline-block;flex:none;width:20px;height:20px}
+.line,.row,.foot,.unithead{justify-content:space-between;gap:14px}
+.line{border-top:2px solid var(--green);padding:17px 0 13px;align-items:baseline}
+h2{font:700 26px/1.5 var(--serif);letter-spacing:.015em}
+.line small,.row span,.back{font-size:14px;color:var(--muted)}.row span{flex:none}
+.leads{display:grid;grid-template-columns:1fr 1fr;column-gap:5%;margin-bottom:34px}
+.leads a{border-top:1px solid var(--rule);display:grid;grid-template-columns:37px 1fr auto;gap:12px;padding:23px 0;align-items:baseline}
+.num{font:italic 27px/1 var(--serif);color:var(--red);font-variant-numeric:tabular-nums}
+h3{font:700 clamp(18px,1.6vw,21px)/1.55 var(--serif)}.leads p{font-size:15px;line-height:1.7;color:var(--muted);margin-top:6px}.leads .arr{align-self:center}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:38px}
+.topics a{font-size:16px;font-weight:550;gap:14px;border-top:1px solid var(--rule);padding:17px 0}.topics span{color:var(--muted);font:14px var(--mono);margin-left:auto}.topics i{font-style:normal;color:var(--red)}
+.back{gap:8px;min-height:44px}.foot{margin:42px 0 0;border-top:1px solid var(--green);padding:14px 0 calc(26px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--muted)}
+.foot b{font:700 20px var(--serif);letter-spacing:-.035em;color:var(--ink)}.foot a:nth-child(2){margin-left:auto}
+.arch{display:grid;grid-template-columns:1fr minmax(310px,43%);align-items:end;gap:36px;margin:42px 0}
+.arch h1{font-size:clamp(35px,4vw,48px);margin:0 0 9px}
+.filter{gap:12px;align-items:stretch}.search,.filter select{border:1px solid #93a99e;background:#fffdf8;border-radius:6px;min-height:49px}
+.filter select{padding:0 8px}.search{flex:1;gap:11px;padding:0 12px;min-width:0}.search svg{flex:none}
+.search input{min-width:0;width:100%;outline:none}.search:focus-within{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.row{border-top:2px solid var(--green);padding:12px 0;border-bottom:1px solid var(--rule)}.row h2{font:600 18px/1.6 var(--serif)}
+.month+.month{margin-top:28px}.entry{display:grid;grid-template-columns:105px 1fr;gap:20px;padding:26px 0 32px}.entry+.entry{border-top:1px solid var(--rule)}
+.calendar{border-right:1px solid var(--rule);align-self:start;color:var(--muted);font-size:14px}.calendar strong{display:block;font:normal 49px/1.15 var(--serif);color:var(--red)}
+.folio{justify-content:space-between;gap:20px}
+.folio h3{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;margin-bottom:7px}
+.date{gap:10px;font-size:13px}.date time{padding-left:10px}.date time,.date .dot{display:none}
+.read{flex:none;font-size:15px;font-weight:600;gap:8px;min-height:44px;display:flex;align-items:center}.folio .arrow{margin-left:12px}
+summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:46px;font-size:15px;font-weight:600}
+summary::-webkit-details-marker{display:none}summary:after{content:"＋";font:22px/1 var(--serif);color:var(--red)}details[open] summary:after{content:"−"}
+details{border-top:1px solid var(--rule);margin-top:17px}
+.section{display:grid;grid-template-columns:minmax(125px,18%) 1fr;align-items:baseline;gap:15px;border-top:1px solid #d6ded6;padding:6px 0}
+.unithead{font-size:14px;color:var(--muted);font-weight:550}.story{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:11px 0;line-height:1.55}.story+.story{border-top:1px dotted #c5d2c9}.story small{flex:none;font:13px/1 var(--mono);color:var(--muted)}.story b{font-size:12px;font-weight:600;color:var(--red);white-space:nowrap;margin-left:auto}.story em{display:block;color:var(--muted);font:normal 13px/1.7 -apple-system,"PingFang SC",sans-serif;margin-top:5px}
+.nothing{border-top:2px solid var(--ink);text-align:center;padding:52px 0}.nothing button{color:var(--red);text-decoration:underline;text-underline-offset:4px;padding:13px}
+@media(hover:hover){a:not(.logo):hover,summary:hover{color:var(--red)}a.cta:hover{background:#16594a;color:white}.leads a:hover .arr,.read:hover .arr{transform:translateX(3px)}}
+@media(max-width:970px){.logo small{display:none}.hero{grid-template-columns:1.05fr 1fr;gap:2%}.hero h1{font-size:clamp(35px,4.75vw,48px)}.actions{gap:14px}.numbers{gap:10px}.topics{grid-template-columns:1fr 1fr}.arch{grid-template-columns:auto 1fr}.leads a{grid-template-columns:30px 1fr auto;gap:9px}}
+@media(max-width:760px){
+.wrap{width:auto;margin:0 clamp(15px,4.8vw,26px)}
+header{margin-top:12px;padding:8px 0 10px}.logo{gap:6px}.word{font-size:clamp(22px,6.8vw,32px)}.mark{width:clamp(24px,7.5vw,34px)}
+nav{gap:15px}nav a{font-size:14px}nav .arr{display:none}
+.hero{display:flex;flex-direction:column;padding:24px 0;gap:20px;align-items:stretch}
+.hero h1{font-size:clamp(32px,8.85vw,44px);line-height:1.31;margin:13px 0 10px}
+.meta,.numbers{font-size:13px;gap:11px}.meta time{padding-left:11px}.hero p{font-size:16px;line-height:1.8;max-width:none}
+.print{height:auto;width:88%;max-width:395px;align-self:center}
+.actions{gap:18px;margin-top:19px}.cta{gap:18px;font-size:15px;min-height:46px;padding:10px 18px}
+.line{padding:11px 0}h2{font-size:22px}.leads{grid-template-columns:1fr;margin-bottom:22px}.leads a{padding:16px 0;grid-template-columns:26px 1fr 18px;gap:11px}.leads p{margin-top:3px;font-size:14px}.num{font-size:22px}
+.topics{grid-template-columns:1fr}.topics a{padding:13px 0;font-size:15px}.foot{margin-top:25px;gap:14px;flex-wrap:wrap}.foot b{font-size:18px}.foot a{font-size:13px}
+.arch{display:block;margin:23px 0 24px}.arch h1{font-size:32px;margin-bottom:4px}.filter{margin-top:16px;gap:7px}.filter select{font-size:14px;padding:0 3px;max-width:32vw}.search{gap:8px;padding:0 9px}
+.entry{display:block;padding:19px 0 22px}.calendar{display:none}.date time{display:inline}.folio{display:block}.folio h3{font-size:23px;line-height:1.42;margin-bottom:9px}.read{display:none}.folio h3 a:after{content:" ↗";font:16px/1 sans-serif;color:var(--red);white-space:nowrap}
+.section{display:block;padding:12px 0 6px}.unithead{font-size:13px;color:var(--muted)}.story{font-size:16px;gap:8px}.story b{font-size:11px}.story small{font-size:12px}
+.row h2{font-size:17px}.row span,.line small{font-size:13px}
+}
+@media(max-width:370px){nav{gap:10px}nav a{font-size:13px}.word{font-size:22px}.meta{font-size:12px;gap:7px}.meta time{padding-left:7px}.date{font-size:12px;gap:7px}.date time{padding-left:7px}.numbers{gap:7px}.actions{gap:13px}.filter{flex-wrap:wrap}.search{flex-basis:100%}.filter select{max-width:100%;min-height:42px}.foot b{font-size:16px}.foot{gap:9px}}
+@media print{.filter,.foot,nav{display:none}.hero,.entry,.leads a{break-inside:avoid}}
+</style></head>
+<body><div class="wrap" id="top">
+<header><a class="logo" href="../"><svg class="mark" viewBox="0 0 64 53" aria-hidden="true">
+<circle cx="32" cy="17" r="14.5" fill="#bd4028"/>
+<path stroke="currentColor" stroke-width="3" d="M0 27h64M4 34h56M11 41h42M20 48h24"/>
+</svg><span class="word">Shirzat Daily</span><small>创业者科技日报</small></a>
+<nav aria-label="网站导航"><a href="../">首页</a><a href="./" aria-current="page"><svg aria-hidden="true" class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v5m8-5v5M3 10h18M8 15h2m4 0h2"/></svg>历史归档</a></nav></header>
+<main><div class="arch"><div><h1>历史归档</h1>
+<p id="total" class="descrip" aria-live="polite">共 1 期 · 18 条资讯</p></div>
+<div class="filter" hidden><label class="search"><svg aria-hidden="true" class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/></svg><input type="search" id="keywords" aria-label="搜索往期文章" placeholder="搜标题、公司、产品或作者"></label>
+<select id="month" aria-label="筛选月份" hidden><option value="">全部月份</option><option value="2026-12">2026 年 12 月</option></select></div></div>
+<div id="nothing" class="nothing" hidden>没有找到符合条件的文章。<br><button type="button" id="reset">清除筛选</button></div>
+<section class="month"><div class="row"><h2>2026 年 12 月</h2><span>1 期</span></div><div class="entry" data-date="2026-12-30" data-topic="机器人进了工厂，谁在为它买单？ 第 001 期 · 修订版 星期三">
+<div class="calendar" aria-hidden="true"><strong>30</strong>星期三</div>
+<div><div class="folio"><div><h3><a href="../2026-12-30/">机器人进了工厂，谁在为它买单？</a></h3>
+<div class="date"><b>第 001 期 · 修订版</b><time datetime="2026-12-30">12 月 30 日</time><span>18 条资讯 · 4 篇重点</span></div></div>
+<a class="read" href="../2026-12-30/">阅读本期 <svg aria-hidden="true" class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<details open><summary>本期目录 · 18 条</summary><div class="section"><div class="unithead">机器人产品与商业落地</div><div><a class="story" data-match="机器人产品与商业落地 极飞新增年租方案，农户第一次要拿出多少钱？ 极飞科技 财新方祖望、爱范儿刘学文 财新、爱范儿 极飞科技 · 按年租无人机划算吗？" href="../2026-12-30/#s1"><small>01</small><span>极飞新增年租方案，农户第一次要拿出多少钱？<em>极飞科技 · 财新、爱范儿 · 财新方祖望、爱范儿刘学文</em></span><b>重点</b></a><a class="story" data-match="机器人产品与商业落地 元点 M1 下线 5,000 台，最先用起来的是机构客户 乐享科技旗下元点机器人（Zeroth） 界面新闻李家琦、苏报融媒朱亚蕾 界面新闻、苏报融媒 元点 M1 · 5,000 台下线之后" href="../2026-12-30/#s2"><small>02</small><span>元点 M1 下线 5,000 台，最先用起来的是机构客户<em>乐享科技旗下元点机器人（Zeroth） · 界面新闻、苏报融媒 · 界面新闻李家琦、苏报融媒朱亚蕾</em></span><b>重点</b></a><a class="story" data-match="机器人产品与商业落地 1X 先把 NEO 交给了湾区亲友，其他预订家庭仍在等 1X Technologies Pontus Armini Humanoids Daily" href="../2026-12-30/#s3"><small>03</small><span>1X 先把 NEO 交给了湾区亲友，其他预订家庭仍在等<em>1X Technologies · Humanoids Daily · Pontus Armini</em></span></a></div></div><div class="section"><div class="unithead">具身智能与前沿技术</div><div><a class="story" data-match="具身智能与前沿技术 两台机器人折了 3,294 个料箱，小米把测试搬进汽车工厂 小米机器人团队  小米机器人团队 · IT 之家报道 小米 · 20 小时的折箱测试" href="../2026-12-30/#s4"><small>04</small><span>两台机器人折了 3,294 个料箱，小米把测试搬进汽车工厂<em>小米机器人团队 · IT 之家报道</em></span><b>重点</b></a><a class="story" data-match="具身智能与前沿技术 机器人插不准管子，研究团队专门录了一批纠错动作 FMC3 Robotic Service 与两所高校 Heliang Pu、Yeyi Chen、Yunpeng Xiong、Hao Yin、Dong Huang、Cheng Wang、Limeng Wang、Cheng Chi arXiv · 预印本" href="../2026-12-30/#s5"><small>05</small><span>机器人插不准管子，研究团队专门录了一批纠错动作<em>FMC3 Robotic Service 与两所高校 · arXiv · 预印本</em></span></a></div></div><div class="section"><div class="unithead">AI、大模型与智能体</div><div><a class="story" data-match="AI、大模型与智能体 OpenAI 把应用预览带到手机，设计评审可以提前了 OpenAI · Codex 团队 张子豪 爱范儿" href="../2026-12-30/#s6"><small>06</small><span>OpenAI 把应用预览带到手机，设计评审可以提前了<em>OpenAI · Codex 团队 · 爱范儿 · 张子豪</em></span></a><a class="story" data-match="AI、大模型与智能体 Kanti 把语音合成装进 254 KB，小设备开口要等多久？ Kanti AI saretup Kanti AI 代码仓 · Show HN" href="../2026-12-30/#s7"><small>07</small><span>Kanti 把语音合成装进 254 KB，小设备开口要等多久？<em>Kanti AI 代码仓 · Show HN · saretup</em></span></a><a class="story" data-match="AI、大模型与智能体 deepin 27 让用户从截图直接提取表格，采购核价还差一步 深度操作系统社区（deepin）  IT之家" href="../2026-12-30/#s8"><small>08</small><span>deepin 27 让用户从截图直接提取表格，采购核价还差一步<em>深度操作系统社区（deepin） · IT之家</em></span></a><a class="story" data-match="AI、大模型与智能体 openPangu 公开六个代码仓，披露推理服务提速条件 openPangu 与昇腾 CANN 团队  IT 之家 · 据昇腾 CANN 团队" href="../2026-12-30/#s9"><small>09</small><span>openPangu 公开六个代码仓，披露推理服务提速条件<em>openPangu 与昇腾 CANN 团队 · IT 之家 · 据昇腾 CANN 团队</em></span></a><a class="story" data-match="AI、大模型与智能体 摩尔线程把 96 GB 显存装进桌面显卡，仍有模型得借内存 摩尔线程 · 张建中 郑廷旭 爱范儿" href="../2026-12-30/#s10"><small>10</small><span>摩尔线程把 96 GB 显存装进桌面显卡，仍有模型得借内存<em>摩尔线程 · 张建中 · 爱范儿 · 郑廷旭</em></span></a><a class="story" data-match="AI、大模型与智能体 Unsloth 压缩千问模型，小文件和高速度来自两套配置 Unsloth 团队 · 阿里千问  IT 之家 · 据 Wccftech 与 Unsloth" href="../2026-12-30/#s11"><small>11</small><span>Unsloth 压缩千问模型，小文件和高速度来自两套配置<em>Unsloth 团队 · 阿里千问 · IT 之家 · 据 Wccftech 与 Unsloth</em></span></a></div></div><div class="section"><div class="unithead">创业项目与商业模式</div><div><a class="story" data-match="创业项目与商业模式 Nuko 免费开放全部模板，把收费点放在交付那一步 Nuko · Tapdig Soltanov Tapdig Soltanov Product Hunt Nuko · 独立开发者靠什么收费？" href="../2026-12-30/#s12"><small>12</small><span>Nuko 免费开放全部模板，把收费点放在交付那一步<em>Nuko · Tapdig Soltanov · Product Hunt</em></span><b>重点</b></a><a class="story" data-match="创业项目与商业模式 SaaStr 的智能体接手催款后，逾期发票占比从 56% 降至 8% SaaStr · Jason Lemkin 与 Amelia Lerutte Jason Lemkin SaaStr" href="../2026-12-30/#s13"><small>13</small><span>SaaStr 的智能体接手催款后，逾期发票占比从 56% 降至 8%<em>SaaStr · Jason Lemkin 与 Amelia Lerutte · SaaStr</em></span></a><a class="story" data-match="创业项目与商业模式 Catch 等两个人都有空，才让两边的手机同时响起 Catch · Kevin Michaluk 与 Robert Kao Allison Johnson The Verge" href="../2026-12-30/#s14"><small>14</small><span>Catch 等两个人都有空，才让两边的手机同时响起<em>Catch · Kevin Michaluk 与 Robert Kao · The Verge · Allison Johnson</em></span></a><a class="story" data-match="创业项目与商业模式 Datasette 连发 25 支演示视频，开发者决定改回按需发布 Simon Willison 与 Alex Garcia Simon Willison Simon Willison 个人博客" href="../2026-12-30/#s15"><small>15</small><span>Datasette 连发 25 支演示视频，开发者决定改回按需发布<em>Simon Willison 与 Alex Garcia · Simon Willison 个人博客</em></span></a></div></div><div class="section"><div class="unithead">科技与互联网重大事件</div><div><a class="story" data-match="科技与互联网重大事件 扫地和擦窗机器人纳入补助，每件最高 500 元 国家发展改革委、财政部  IT 之家 · 据国家发展改革委公告" href="../2026-12-30/#s16"><small>16</small><span>扫地和擦窗机器人纳入补助，每件最高 500 元<em>国家发展改革委、财政部 · IT 之家 · 据国家发展改革委公告</em></span></a></div></div><div class="section"><div class="unithead">今日有趣发现</div><div><a class="story" data-match="今日有趣发现 Trinkets 把动画插图和生成它的提示词放在一起 Jay Kadam · Trinkets Jay Kadam Product Hunt" href="../2026-12-30/#s17"><small>17</small><span>Trinkets 把动画插图和生成它的提示词放在一起<em>Jay Kadam · Trinkets · Product Hunt</em></span></a><a class="story" data-match="今日有趣发现 John Leitch 把 Windows 3.1 搬进浏览器，点开网页就能试 John Leitch JohnLeitch Show HN · 作者演示页" href="../2026-12-30/#s18"><small>18</small><span>John Leitch 把 Windows 3.1 搬进浏览器，点开网页就能试<em>John Leitch · Show HN · 作者演示页 · JohnLeitch</em></span></a></div></div></details>
+</div></div></section></main>
+<footer class="foot"><b>Shirzat Daily</b><a href="../">最新一期</a><a class="back" href="#top">回到顶部 ↑</a></footer>
+</div><script>'use strict';
+const box=document.getElementById('keywords'), month=document.getElementById('month');
+const months=[...document.querySelectorAll('.month')], entries=[...document.querySelectorAll('.entry')];
+const clean=s=>s.normalize('NFKC').toLowerCase().replace(/(\d)[年月日]/g,'$1').replace(/[.\s/·—-]/g,'');
+const sections=entries.map(el=>({
+  el,issue:clean(el.dataset.date+' '+el.dataset.topic),more:el.querySelector('details'),
+  rows:[...el.querySelectorAll('.story')].map(a=>[a,clean(a.dataset.match)])
+}));
+let opened;
+function filter(){
+  const words=box.value.trim().split(/\s+/).map(clean).filter(Boolean);
+  let count=0,total=0;
+  if(words.length&&!opened) opened=sections.map(i=>i.more.open);
+  sections.forEach(({el,issue,more,rows},index)=>{
+    const dateMatch=!month.value||el.dataset.date.startsWith(month.value);
+    const all=words.every(w=>issue.includes(w));
+    let hits=0;
+    rows.forEach(([a,body])=>{
+      a.hidden=!(dateMatch&&(all||words.every(w=>issue.includes(w)||body.includes(w))));
+      if(!a.hidden) hits++;
+    });
+    el.hidden=!hits;
+    if(hits){count++; total+=hits}
+    el.querySelectorAll('.section').forEach(s=>s.hidden=!s.querySelector('.story:not([hidden])'));
+    if(words.length) more.open=!!hits;
+    else if(opened) more.open=opened[index];
+    more.querySelector('summary').textContent=(words.length?'匹配文章':'本期目录')+' · '+hits+' 条';
+  });
+  if(!words.length) opened=null;
+  months.forEach(s=>{
+    const n=s.querySelectorAll('.entry:not([hidden])').length;
+    s.hidden=!n;
+    s.querySelector('.row span').textContent=n+' 期';
+  });
+  document.getElementById('total').textContent=(words.length||month.value?'匹配 ':'共 ')+count+' 期 · '+total+' 条资讯';
+  document.getElementById('nothing').hidden=count!==0;
+}
+document.querySelector('.filter').hidden=false;
+box.addEventListener('input',filter);
+box.addEventListener('keydown',ev=>{if(ev.key==='Enter') box.blur()});
+month.addEventListener('change',filter);
+document.getElementById('reset').onclick=()=>{box.value=month.value='';filter();box.focus()};
+window.addEventListener('pageshow',filter);
+filter();
+</script></body></html>

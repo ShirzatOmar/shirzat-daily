@@ -1,0 +1,180 @@
+[
+  {
+    "date": "2026-12-30",
+    "headline": "机器人进了工厂，谁在为它买单？",
+    "intro": "小米在汽车工厂折料箱，元点在幼儿园帮老师拍摄，极飞把农用无人机按年出租。三家公司要回答的问题各不相同。换个工位要调多久？老师每天要给机器充几次电？农户一年能用满多少小时？",
+    "issue": "第 001 期 · 修订版",
+    "stories": [
+      {
+        "title": "极飞新增年租方案，农户第一次要拿出多少钱？",
+        "actor": "极飞科技",
+        "source": "财新、爱范儿",
+        "byline": "财新方祖望、爱范儿刘学文",
+        "deep": true,
+        "group": 1,
+        "section": "机器人产品与商业落地",
+        "teaser": "极飞科技 · 按年租无人机划算吗？",
+        "hint": "农户用得越少，分摊到每个飞行小时的年费越高。"
+      },
+      {
+        "title": "元点 M1 下线 5,000 台，最先用起来的是机构客户",
+        "actor": "乐享科技旗下元点机器人（Zeroth）",
+        "source": "界面新闻、苏报融媒",
+        "byline": "界面新闻李家琦、苏报融媒朱亚蕾",
+        "deep": true,
+        "group": 1,
+        "section": "机器人产品与商业落地",
+        "teaser": "元点 M1 · 5,000 台下线之后",
+        "hint": "创始人解释了出货、实际运转和家庭购买之间的差距。"
+      },
+      {
+        "title": "1X 先把 NEO 交给了湾区亲友，其他预订家庭仍在等",
+        "actor": "1X Technologies",
+        "source": "Humanoids Daily",
+        "byline": "Pontus Armini",
+        "deep": false,
+        "group": 1,
+        "section": "机器人产品与商业落地"
+      },
+      {
+        "title": "两台机器人折了 3,294 个料箱，小米把测试搬进汽车工厂",
+        "actor": "小米机器人团队",
+        "source": "小米机器人团队 · IT 之家报道",
+        "byline": "",
+        "deep": true,
+        "group": 2,
+        "section": "具身智能与前沿技术",
+        "teaser": "小米 · 20 小时的折箱测试",
+        "hint": "把两台设备合计的工位产出，与跨任务能力分开看。"
+      },
+      {
+        "title": "机器人插不准管子，研究团队专门录了一批纠错动作",
+        "actor": "FMC3 Robotic Service 与两所高校",
+        "source": "arXiv · 预印本",
+        "byline": "Heliang Pu、Yeyi Chen、Yunpeng Xiong、Hao Yin、Dong Huang、Cheng Wang、Limeng Wang、Cheng Chi",
+        "deep": false,
+        "group": 2,
+        "section": "具身智能与前沿技术"
+      },
+      {
+        "title": "OpenAI 把应用预览带到手机，设计评审可以提前了",
+        "actor": "OpenAI · Codex 团队",
+        "source": "爱范儿",
+        "byline": "张子豪",
+        "deep": false,
+        "group": 3,
+        "section": "AI、大模型与智能体"
+      },
+      {
+        "title": "Kanti 把语音合成装进 254 KB，小设备开口要等多久？",
+        "actor": "Kanti AI",
+        "source": "Kanti AI 代码仓 · Show HN",
+        "byline": "saretup",
+        "deep": false,
+        "group": 3,
+        "section": "AI、大模型与智能体"
+      },
+      {
+        "title": "deepin 27 让用户从截图直接提取表格，采购核价还差一步",
+        "actor": "深度操作系统社区（deepin）",
+        "source": "IT之家",
+        "byline": "",
+        "deep": false,
+        "group": 3,
+        "section": "AI、大模型与智能体"
+      },
+      {
+        "title": "openPangu 公开六个代码仓，披露推理服务提速条件",
+        "actor": "openPangu 与昇腾 CANN 团队",
+        "source": "IT 之家 · 据昇腾 CANN 团队",
+        "byline": "",
+        "deep": false,
+        "group": 3,
+        "section": "AI、大模型与智能体"
+      },
+      {
+        "title": "摩尔线程把 96 GB 显存装进桌面显卡，仍有模型得借内存",
+        "actor": "摩尔线程 · 张建中",
+        "source": "爱范儿",
+        "byline": "郑廷旭",
+        "deep": false,
+        "group": 3,
+        "section": "AI、大模型与智能体"
+      },
+      {
+        "title": "Unsloth 压缩千问模型，小文件和高速度来自两套配置",
+        "actor": "Unsloth 团队 · 阿里千问",
+        "source": "IT 之家 · 据 Wccftech 与 Unsloth",
+        "byline": "",
+        "deep": false,
+        "group": 3,
+        "section": "AI、大模型与智能体"
+      },
+      {
+        "title": "Nuko 免费开放全部模板，把收费点放在交付那一步",
+        "actor": "Nuko · Tapdig Soltanov",
+        "source": "Product Hunt",
+        "byline": "Tapdig Soltanov",
+        "deep": true,
+        "group": 4,
+        "section": "创业项目与商业模式",
+        "teaser": "Nuko · 独立开发者靠什么收费？",
+        "hint": "用户自带 AI 订阅，付费后可以去水印、导出高清作品。"
+      },
+      {
+        "title": "SaaStr 的智能体接手催款后，逾期发票占比从 56% 降至 8%",
+        "actor": "SaaStr · Jason Lemkin 与 Amelia Lerutte",
+        "source": "SaaStr",
+        "byline": "Jason Lemkin",
+        "deep": false,
+        "group": 4,
+        "section": "创业项目与商业模式"
+      },
+      {
+        "title": "Catch 等两个人都有空，才让两边的手机同时响起",
+        "actor": "Catch · Kevin Michaluk 与 Robert Kao",
+        "source": "The Verge",
+        "byline": "Allison Johnson",
+        "deep": false,
+        "group": 4,
+        "section": "创业项目与商业模式"
+      },
+      {
+        "title": "Datasette 连发 25 支演示视频，开发者决定改回按需发布",
+        "actor": "Simon Willison 与 Alex Garcia",
+        "source": "Simon Willison 个人博客",
+        "byline": "Simon Willison",
+        "deep": false,
+        "group": 4,
+        "section": "创业项目与商业模式"
+      },
+      {
+        "title": "扫地和擦窗机器人纳入补助，每件最高 500 元",
+        "actor": "国家发展改革委、财政部",
+        "source": "IT 之家 · 据国家发展改革委公告",
+        "byline": "",
+        "deep": false,
+        "group": 5,
+        "section": "科技与互联网重大事件"
+      },
+      {
+        "title": "Trinkets 把动画插图和生成它的提示词放在一起",
+        "actor": "Jay Kadam · Trinkets",
+        "source": "Product Hunt",
+        "byline": "Jay Kadam",
+        "deep": false,
+        "group": 6,
+        "section": "今日有趣发现"
+      },
+      {
+        "title": "John Leitch 把 Windows 3.1 搬进浏览器，点开网页就能试",
+        "actor": "John Leitch",
+        "source": "Show HN · 作者演示页",
+        "byline": "JohnLeitch",
+        "deep": false,
+        "group": 6,
+        "section": "今日有趣发现"
+      }
+    ]
+  }
+]

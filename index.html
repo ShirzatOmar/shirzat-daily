@@ -1,275 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9mfUiSJXLUkyB6oUI28BoF+2PLyZUYJwZticYyvqlL4='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>机器人进了工厂，谁在为它买单？ · Shirzat Daily · 2026-12-30</title><style>
-:root{--paper:#f8f6f0;--white:#fffdf8;--green:#0b433a;--green2:#d9e9dc;--red:#b54025;--fg:#173b34;--muted:#526960;--rule:#cbd4c9;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,serif;--mono:"SFMono-Regular",Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:-apple-system,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--fg);line-height:1.78;-webkit-text-size-adjust:100%}
-.wrap{width:min(1170px,91%);margin:auto}header,b,main,aside,section,article,div{min-width:0}h1,h2,h3,h4,p,ol{margin:0;padding:0}a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--red)}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #cc532d;outline-offset:3px}
-button,input{font:inherit;color:inherit;background:none}button,summary{cursor:pointer}header.mast{margin-top:22px;border-top:4px solid var(--green);border-bottom:1px solid var(--green);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0}
-.namebox,.topline,.countline,.identity,.source,.refs,.modes,.lookup,.endrow,.sectionhead,.metarow{display:flex;align-items:center;gap:12px}
-.mark{width:48px;flex:none}.word{font:700 clamp(33px,4vw,51px)/1 var(--serif);letter-spacing:-.05em}.cn{font-size:15px;letter-spacing:2px;padding:0 0 2px 9px;align-self:flex-end;font-weight:650}.date{text-align:right;font-size:14px;line-height:1.6}.date small,.caption,.sid,.num,.ix{font-family:var(--mono);letter-spacing:.09em;color:var(--red);font-size:12px}
-.hero{display:grid;grid-template-columns:1.03fr 1fr;gap:6.5%;margin:36px 0 31px;align-items:center}
-h1{font:700 clamp(34px,3.85vw,55px)/1.33 var(--serif);letter-spacing:-.02em;max-width:13em;text-wrap:balance}
-.kicker{color:var(--red);font-size:13px;letter-spacing:.11em;font-weight:650;margin-bottom:13px}
-.focus p{font-size:16px;color:#38574e;margin-top:13px;line-height:1.85}.focus p+p{margin-top:7px}.quick{border-top:2px solid var(--green)}
-.quick a{display:grid;grid-template-columns:26px 1fr 20px;gap:9px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--rule)}
-.quick .ix{align-self:start;margin-top:4px}.quick b{display:block;line-height:1.48;font-size:17px}.quick small{display:block;font-size:13px;color:var(--muted);margin-top:2px}.quick i{font-style:normal;color:var(--red)}
-.countline{border-block:1px solid var(--green);padding:10px 0;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--muted);gap:5px 18px}.countline b{font:600 16px var(--mono);color:var(--green)}.window{margin-right:auto}
-.tools{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;gap:18px;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule);font-size:14px}
-.modes{gap:0;border-radius:7px;border:1px solid #93aaa0;overflow:hidden}button{border:0;padding:6px 14px;line-height:1.65;font-weight:500}.modes button[aria-pressed="true"]{background:var(--green);color:white}
-.lookup{gap:5px;flex:1;justify-content:flex-end}.lookup input{width:min(300px,100%);border:1px solid var(--rule);border-radius:6px;background:var(--white);padding:5px 12px}.lookup span{min-width:47px;white-space:nowrap;color:var(--muted);font-size:13px;text-align:right}
-[hidden]{display:none!important}
-.layout{display:grid;grid-template-columns:229px minmax(0,1fr);gap:clamp(40px,6.9vw,95px);align-items:start;padding-top:35px}
-aside{position:sticky;top:92px;max-height:calc(100vh - 114px);overflow:auto}.navtitle{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:11px;letter-spacing:.12em}
-nav a{display:flex;align-items:baseline;gap:8px;padding:12px 0;font-size:14px;font-weight:550;border-top:1px solid var(--rule)}nav span:last-child{margin-left:auto;font:12px var(--mono);color:var(--muted)}
-aside p{font-size:13px;line-height:1.8;color:var(--muted);padding-top:15px;border-top:1px solid var(--rule)}
-section,article{scroll-margin-top:76px}section+section{margin-top:40px}.sectionhead{gap:13px;border-bottom:2px solid var(--green);padding-bottom:11px;align-items:baseline}.sid{font:italic 26px/1 var(--serif)}h2{font-size:clamp(21px,2.05vw,26px);letter-spacing:.02em;line-height:1.5}.sectionhead small{font-size:13px;margin-left:auto;white-space:nowrap}
-article{padding:30px 0;overflow-wrap:anywhere}article+article{border-top:1px solid #aebeb4}
-.identity{align-items:flex-start;gap:12px}.num{background:var(--green);color:white;border-radius:50%;width:36px;height:36px;text-align:center;line-height:36px;flex:none;margin-top:3px;font-size:14px}.deep .num{background:var(--red)}.actor b{font-size:17px}.actor{line-height:1.55}.actor span{display:block;color:var(--muted);font-size:14px;margin-top:1px}
-.badge{margin-left:auto;text-align:right;flex:none}.badge strong{background:var(--green2);color:var(--green);padding:4px 9px;border-radius:4px;font-size:12px;font-weight:550;white-space:nowrap}.deep .badge strong{background:#f5e1d8;color:#92371f}
-h3{font:700 clamp(23px,2.17vw,29px)/1.5 var(--serif);margin:16px 0 7px;letter-spacing:0;text-wrap:pretty}
-.source{color:var(--muted);font-size:13px;gap:2px 17px;flex-wrap:wrap;margin-bottom:17px;line-height:1.7}.source em{font-style:normal;color:#5b706a;margin-right:6px}.source a{text-decoration:underline;text-decoration-color:#8ba49a;text-underline-offset:3px}
-.lead{font-size:17.5px;line-height:1.98;color:#18372f}.body{font-size:16.5px;color:#27473c}.body p{margin:0;line-height:1.95}.part{margin-top:17px}.part h4{font-size:16.5px;margin-bottom:4px}.part:last-child{border-left:3px solid #98b8a5;padding-left:16px}
-.refs{gap:6px 16px;flex-wrap:wrap;font-size:13px;padding-top:16px;margin-top:22px;border-top:1px dashed var(--rule);color:#36594f}.refs a{border-bottom:1px solid #8ca098}.refs .score{margin-left:auto;font-size:12px;color:var(--muted)}
-summary{color:var(--green);font-size:14px;font-weight:600;margin-top:15px}summary::marker{color:var(--red)}details[open]>summary{display:none}.readmore{font-size:14px;padding:3px 0;color:var(--green)}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:0;margin:21px 0;background:#eaf0e7;border-radius:7px;padding:18px 10px}
-.metrics>div{padding:0 18px}.metrics>div+div{border-left:1px solid #bbcbbc}.metrics b{display:block;font:700 clamp(24px,2.3vw,32px)/1.35 var(--serif);color:var(--green)}.metrics small{display:block;font-size:13px;color:#435d53}.metrics .hook{font-size:13px;color:#75482e;grid-column:1/-1;margin:13px 17px 0;border-top:1px solid #c9d5c6;padding-top:10px}
-.end{background:var(--green);border-radius:7px;color:#fffdf7;padding:30px}.end h2{font-family:var(--serif)}.end ol{padding-left:21px}.end li{padding:10px 0 0 4px}.end li::marker{color:#ffbfa7;font-family:var(--serif)}
-.endrow{align-items:baseline;border-top:1px solid var(--green);padding:19px 0 35px;margin-top:44px;color:var(--muted);font-size:13px;gap:26px}.endrow b,.endrow a{white-space:nowrap;color:var(--green)}.endrow a{margin-left:auto}
-@media(max-width:980px){.layout{grid-template-columns:1fr;gap:26px}aside{position:static;max-height:none}nav{display:grid;grid-template-columns:repeat(3,1fr);column-gap:20px}aside p,.cn{display:none}.hero{gap:4%}.page{width:92%}.quick b{font-size:16px}}
-@media(max-width:760px){.hero{display:block;margin:25px 0 20px}.quick{margin-top:22px}.wrap{width:auto;margin:0 19px}.word{font-size:31px}.date,.date small{font-size:12px;letter-spacing:0}.namebox{gap:8px}.mark{width:36px}header.mast{padding:13px 0;margin-top:13px}.window{flex-basis:100%}.countline{justify-content:flex-start}.focus p{line-height:1.8}.tools{gap:10px;font-size:13px}.modes button{padding:6px 10px}.lookup input{padding:6px 8px;min-width:0}.lookup span{display:none}.layout{padding-top:21px}nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}nav a{font-size:13px;gap:6px;line-height:1.45}.sectionhead{gap:8px}.sid{font-size:23px}.num{width:30px;height:30px;line-height:30px;font-size:12px}.identity{gap:9px}.actor b{font-size:16px}.actor span{font-size:13px}.badge strong{font-size:11px;padding:4px 6px}.lead,.body{font-size:16px}.lead{line-height:1.9}.body p{line-height:1.9}.metrics{padding:14px 2px}.metrics>div{padding:0 9px}.metrics b{font-size:22px}.metrics small{font-size:12px}.metrics .hook{margin:10px 9px 0}.refs .score{width:100%}h1{font-size:35px}h3{font-size:22px}.end{padding:23px 19px}.endrow{flex-wrap:wrap;gap:8px}.endrow a{margin-left:0}.source{gap:3px 13px}article{padding:25px 0}section+section{margin-top:21px}}
-@media(max-width:410px){.mark{width:28px}.word{font-size:26px}.date,.date small{font-size:11px}nav a span:last-child{display:none}.metrics b{font-size:19px}.modes button{padding:6px 8px}.num{display:none}}
-@media print{.tools,aside,.readmore,.endrow a,summary{display:none!important}body{background:white}.layout,.hero{display:block}.quick{margin-top:15px}.wrap{width:100%}.hero{margin-top:18px}h1{max-width:none;font-size:28pt}h3{font-size:17pt}.lead,.body,.body p{font-size:11pt;line-height:1.65}.metrics,.part,article{break-inside:avoid}.end{color:var(--fg);background:none}article{padding:17px 0}.sectionhead{break-after:avoid}.num{color:var(--green)}.part{margin-top:11px}.metrics b{font-size:18pt}}
-.calc{border:1px solid #a8beb0;padding:16px 20px;border-radius:7px;background:var(--white);margin:20px 0}.calc label{font-weight:600;font-size:15px;display:block}.calc output{color:var(--red);font-size:18px;font-weight:670}.calc input{accent-color:var(--green);display:block;width:100%;cursor:pointer;padding:0;margin:8px 0}.calc div{display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}.calc small{display:block;font-size:13px;color:var(--muted)}@media print{.calc{display:none}}
-</style>
-</head><body><div class="wrap" id="top"><header class="mast">
-<div class="namebox"><svg class="mark" viewBox="0 0 64 53" aria-hidden="true">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>创业者科技日报 · Shirzat Daily</title><style>:root{--paper:#f8f6f0;--ink:#103e36;--green:#0b433a;--muted:#4d695f;--red:#b53e25;--rule:#b8c7be;--serif:Georgia,"Songti SC","Noto Serif CJK SC",STSong,serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{color:var(--ink);background:var(--paper);margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+[hidden]{display:none!important}a{color:inherit;text-decoration:none}button,select,input{font:inherit;color:inherit;background:none;border:0;border-radius:0}button,select,summary{cursor:pointer}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}li{list-style:none}
+a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c95433;outline-offset:4px}
+.wrap{width:min(1150px,90%);margin:auto}
+header,nav,.logo,nav a,.line,.row,.cta,.meta,.foot,.filter,.search,.numbers,.actions,.topics a,.back,.date,.folio,.unithead{display:flex;align-items:center}
+header{border-block:4px solid var(--green);border-bottom-width:1px;justify-content:space-between;gap:10px;margin-top:22px;padding:17px 0}
+.logo{gap:11px;white-space:nowrap}.mark{width:46px}.word{font:700 clamp(35px,4.1vw,50px)/1 var(--serif);letter-spacing:-.05em}
+.logo small{font-size:15px;font-weight:600;align-self:end;letter-spacing:.13em;margin-left:6px}
+nav{gap:32px}nav a{position:relative;min-height:44px;gap:7px;font-size:15px;white-space:nowrap;font-weight:550}
+nav [aria-current]:after{position:absolute;content:'';bottom:0;height:3px;left:0;right:0;background:var(--red)}
+.hero{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:4.5%;padding:clamp(28px,3vw,45px) 0 clamp(32px,3.5vw,48px)}
+.print{display:block;width:100%;height:auto;max-height:420px}
+.meta,.date,.numbers{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;gap:14px;flex-wrap:wrap}
+.meta b,.date b{color:var(--red);font-weight:650}.meta time,.date time{border-left:1px solid var(--rule);padding-left:14px}
+h1{font:700 clamp(39px,4.25vw,62px)/1.26 var(--serif);letter-spacing:-.025em;text-wrap:balance;margin:18px 0}
+.hero p,.descrip{color:#38574e;line-height:1.9;max-width:32em;font-size:16px}
+.actions{gap:22px;margin-top:25px;flex-wrap:wrap}.cta{background:var(--green);color:white;justify-content:center;gap:22px;border-radius:5px;font-weight:550;padding:11px 22px;min-height:48px}.arr{display:inline-block;flex:none;width:20px;height:20px}
+.line,.row,.foot,.unithead{justify-content:space-between;gap:14px}
+.line{border-top:2px solid var(--green);padding:17px 0 13px;align-items:baseline}
+h2{font:700 26px/1.5 var(--serif);letter-spacing:.015em}
+.line small,.row span,.back{font-size:14px;color:var(--muted)}.row span{flex:none}
+.leads{display:grid;grid-template-columns:1fr 1fr;column-gap:5%;margin-bottom:34px}
+.leads a{border-top:1px solid var(--rule);display:grid;grid-template-columns:37px 1fr auto;gap:12px;padding:23px 0;align-items:baseline}
+.num{font:italic 27px/1 var(--serif);color:var(--red);font-variant-numeric:tabular-nums}
+h3{font:700 clamp(18px,1.6vw,21px)/1.55 var(--serif)}.leads p{font-size:15px;line-height:1.7;color:var(--muted);margin-top:6px}.leads .arr{align-self:center}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:38px}
+.topics a{font-size:16px;font-weight:550;gap:14px;border-top:1px solid var(--rule);padding:17px 0}.topics span{color:var(--muted);font:14px var(--mono);margin-left:auto}.topics i{font-style:normal;color:var(--red)}
+.back{gap:8px;min-height:44px}.foot{margin:42px 0 0;border-top:1px solid var(--green);padding:14px 0 calc(26px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--muted)}
+.foot b{font:700 20px var(--serif);letter-spacing:-.035em;color:var(--ink)}.foot a:nth-child(2){margin-left:auto}
+.arch{display:grid;grid-template-columns:1fr minmax(310px,43%);align-items:end;gap:36px;margin:42px 0}
+.arch h1{font-size:clamp(35px,4vw,48px);margin:0 0 9px}
+.filter{gap:12px;align-items:stretch}.search,.filter select{border:1px solid #93a99e;background:#fffdf8;border-radius:6px;min-height:49px}
+.filter select{padding:0 8px}.search{flex:1;gap:11px;padding:0 12px;min-width:0}.search svg{flex:none}
+.search input{min-width:0;width:100%;outline:none}.search:focus-within{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.row{border-top:2px solid var(--green);padding:12px 0;border-bottom:1px solid var(--rule)}.row h2{font:600 18px/1.6 var(--serif)}
+.month+.month{margin-top:28px}.entry{display:grid;grid-template-columns:105px 1fr;gap:20px;padding:26px 0 32px}.entry+.entry{border-top:1px solid var(--rule)}
+.calendar{border-right:1px solid var(--rule);align-self:start;color:var(--muted);font-size:14px}.calendar strong{display:block;font:normal 49px/1.15 var(--serif);color:var(--red)}
+.folio{justify-content:space-between;gap:20px}
+.folio h3{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;margin-bottom:7px}
+.date{gap:10px;font-size:13px}.date time{padding-left:10px}.date time,.date .dot{display:none}
+.read{flex:none;font-size:15px;font-weight:600;gap:8px;min-height:44px;display:flex;align-items:center}.folio .arrow{margin-left:12px}
+summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:46px;font-size:15px;font-weight:600}
+summary::-webkit-details-marker{display:none}summary:after{content:"＋";font:22px/1 var(--serif);color:var(--red)}details[open] summary:after{content:"−"}
+details{border-top:1px solid var(--rule);margin-top:17px}
+.section{display:grid;grid-template-columns:minmax(125px,18%) 1fr;align-items:baseline;gap:15px;border-top:1px solid #d6ded6;padding:6px 0}
+.unithead{font-size:14px;color:var(--muted);font-weight:550}.story{display:flex;gap:12px;align-items:baseline;min-height:44px;padding:11px 0;line-height:1.55}.story+.story{border-top:1px dotted #c5d2c9}.story small{flex:none;font:13px/1 var(--mono);color:var(--muted)}.story b{font-size:12px;font-weight:600;color:var(--red);white-space:nowrap;margin-left:auto}.story em{display:block;color:var(--muted);font:normal 13px/1.7 -apple-system,"PingFang SC",sans-serif;margin-top:5px}
+.nothing{border-top:2px solid var(--ink);text-align:center;padding:52px 0}.nothing button{color:var(--red);text-decoration:underline;text-underline-offset:4px;padding:13px}
+@media(hover:hover){a:not(.logo):hover,summary:hover{color:var(--red)}a.cta:hover{background:#16594a;color:white}.leads a:hover .arr,.read:hover .arr{transform:translateX(3px)}}
+@media(max-width:970px){.logo small{display:none}.hero{grid-template-columns:1.05fr 1fr;gap:2%}.hero h1{font-size:clamp(35px,4.75vw,48px)}.actions{gap:14px}.numbers{gap:10px}.topics{grid-template-columns:1fr 1fr}.arch{grid-template-columns:auto 1fr}.leads a{grid-template-columns:30px 1fr auto;gap:9px}}
+@media(max-width:760px){
+.wrap{width:auto;margin:0 clamp(15px,4.8vw,26px)}
+header{margin-top:12px;padding:8px 0 10px}.logo{gap:6px}.word{font-size:clamp(22px,6.8vw,32px)}.mark{width:clamp(24px,7.5vw,34px)}
+nav{gap:15px}nav a{font-size:14px}nav .arr{display:none}
+.hero{display:flex;flex-direction:column;padding:24px 0;gap:20px;align-items:stretch}
+.hero h1{font-size:clamp(32px,8.85vw,44px);line-height:1.31;margin:13px 0 10px}
+.meta,.numbers{font-size:13px;gap:11px}.meta time{padding-left:11px}.hero p{font-size:16px;line-height:1.8;max-width:none}
+.print{height:auto;width:88%;max-width:395px;align-self:center}
+.actions{gap:18px;margin-top:19px}.cta{gap:18px;font-size:15px;min-height:46px;padding:10px 18px}
+.line{padding:11px 0}h2{font-size:22px}.leads{grid-template-columns:1fr;margin-bottom:22px}.leads a{padding:16px 0;grid-template-columns:26px 1fr 18px;gap:11px}.leads p{margin-top:3px;font-size:14px}.num{font-size:22px}
+.topics{grid-template-columns:1fr}.topics a{padding:13px 0;font-size:15px}.foot{margin-top:25px;gap:14px;flex-wrap:wrap}.foot b{font-size:18px}.foot a{font-size:13px}
+.arch{display:block;margin:23px 0 24px}.arch h1{font-size:32px;margin-bottom:4px}.filter{margin-top:16px;gap:7px}.filter select{font-size:14px;padding:0 3px;max-width:32vw}.search{gap:8px;padding:0 9px}
+.entry{display:block;padding:19px 0 22px}.calendar{display:none}.date time{display:inline}.folio{display:block}.folio h3{font-size:23px;line-height:1.42;margin-bottom:9px}.read{display:none}.folio h3 a:after{content:" ↗";font:16px/1 sans-serif;color:var(--red);white-space:nowrap}
+.section{display:block;padding:12px 0 6px}.unithead{font-size:13px;color:var(--muted)}.story{font-size:16px;gap:8px}.story b{font-size:11px}.story small{font-size:12px}
+.row h2{font-size:17px}.row span,.line small{font-size:13px}
+}
+@media(max-width:370px){nav{gap:10px}nav a{font-size:13px}.word{font-size:22px}.meta{font-size:12px;gap:7px}.meta time{padding-left:7px}.date{font-size:12px;gap:7px}.date time{padding-left:7px}.numbers{gap:7px}.actions{gap:13px}.filter{flex-wrap:wrap}.search{flex-basis:100%}.filter select{max-width:100%;min-height:42px}.foot b{font-size:16px}.foot{gap:9px}}
+@media print{.filter,.foot,nav{display:none}.hero,.entry,.leads a{break-inside:avoid}}
+</style></head>
+<body><div class="wrap" id="top">
+<header><a class="logo" href="./"><svg class="mark" viewBox="0 0 64 53" aria-hidden="true">
 <circle cx="32" cy="17" r="14.5" fill="#bd4028"/>
 <path stroke="currentColor" stroke-width="3" d="M0 27h64M4 34h56M11 41h42M20 48h24"/>
-</svg><span class="word">Shirzat Daily</span><span class="cn">创业者科技日报</span></div>
-<div class="date"><small>第 001 期 · 修订版</small><br>2026 年 12 月 30 日</div></header>
-<div class="hero"><div class="focus"><div class="kicker">今日观察　/　创始人与产品视角</div>
-<h1>机器人进了工厂，谁在为它买单？</h1>
+</svg><span class="word">Shirzat Daily</span><small>创业者科技日报</small></a>
+<nav aria-label="网站导航"><a href="./" aria-current="page">首页</a><a href="archive/"><svg aria-hidden="true" class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v5m8-5v5M3 10h18M8 15h2m4 0h2"/></svg>历史归档</a></nav></header>
+<main>
+<div class="hero">
+<div><div class="meta"><b>第 001 期 · 修订版</b><time datetime="2026-12-30">2026 年 12 月 30 日　星期三</time></div>
+<h1><a href="2026-12-30/">机器人进了工厂，谁在为它买单？</a></h1>
 <p>小米在汽车工厂折料箱，元点在幼儿园帮老师拍摄，极飞把农用无人机按年出租。三家公司要回答的问题各不相同。换个工位要调多久？老师每天要给机器充几次电？农户一年能用满多少小时？</p>
-<p>本期也看一款独立产品。Nuko 让用户带着自己的 AI 订阅来做动效，在用户准备交付给客户时，才把去水印和高清导出变成收费理由。</p>
-</div><div><div class="kicker">优先读这几条</div><div class="quick">
-<a href="#s1"><span class="ix">01</span><span><b>极飞科技 · 按年租无人机划算吗？</b>
-            <small>农户用得越少，分摊到每个飞行小时的年费越高。</small></span><i>↘</i></a>
-<a href="#s2"><span class="ix">02</span><span><b>元点 M1 · 5,000 台下线之后</b>
-            <small>创始人解释了出货、实际运转和家庭购买之间的差距。</small></span><i>↘</i></a>
-<a href="#s4"><span class="ix">04</span><span><b>小米 · 20 小时的折箱测试</b>
-            <small>把两台设备合计的工位产出，与跨任务能力分开看。</small></span><i>↘</i></a>
-<a href="#s12"><span class="ix">12</span><span><b>Nuko · 独立开发者靠什么收费？</b>
-            <small>用户自带 AI 订阅，付费后可以去水印、导出高清作品。</small></span><i>↘</i></a>
-</div></div></div><div class="countline"><span class="window">12 月 29 日 14:26 至 12 月 30 日 14:26</span>
-    <span>采集 <b>285</b></span><span>入选 <b>18</b> 条</span>
-    <span>重点 <b>4</b> 条</span><span>时间均为北京时间</span></div>
-    <div class="tools" id="tools" hidden><div class="modes" role="group" aria-label="阅读方式">
-    <button type="button" data-view="full" aria-pressed="true">完整阅读</button>
-    <button type="button" data-view="scan" aria-pressed="false">只看摘要</button></div>
-    <div class="lookup"><input type="search" placeholder="搜公司、作者或产品" aria-label="本期搜索" id="lookup">
-    <span id="hits" aria-live="polite">18 条</span></div></div>
-    <div class="layout"><aside><div class="navtitle">本期目录</div><nav>
-<a href="#group1"><span class="ix">01</span>机器人产品与商业落地<span>3</span></a>
-<a href="#group2"><span class="ix">02</span>具身智能与前沿技术<span>2</span></a>
-<a href="#group3"><span class="ix">03</span>AI、大模型与智能体<span>6</span></a>
-<a href="#group4"><span class="ix">04</span>创业项目与商业模式<span>4</span></a>
-<a href="#group5"><span class="ix">05</span>科技与互联网重大事件<span>1</span></a>
-<a href="#group6"><span class="ix">06</span>今日有趣发现<span>2</span></a>
-<a id="endlink" href="#end"><span class="ix">＋</span>产品与创业启发<span>↘</span></a></nav>
-    <p>每条先看行动主体和作者，再读事件与证据。点击来源可回到原文。选题评分衡量阅读优先级。</p></aside>
-    <main><div id="empty" hidden>本期没有匹配的内容。<button id="reset" type="button">清除搜索</button></div>
-<section class="news" id="group1"><div class="sectionhead"><span class="sid">01</span><h2>机器人产品与商业落地</h2><small>3 条</small></div>
-<article id="s1" class="deep">
-    <div class="identity"><span class="num">01</span><div class="actor"><b>极飞科技</b>
-    <span>创始人兼 CEO 彭斌带队，生产农业无人机及农田自动化设备</span></div><div class="badge"><strong>订阅定价</strong></div></div>
-    <h3>极飞新增年租方案，农户第一次要拿出多少钱？</h3>
-    <div class="source"><span><em>来源</em><a href="https://www.caixin.com/2026-12-29/102520166.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">财新、爱范儿<span class="out" aria-hidden="true">↗</span></a></span><span><em>署名</em>财新方祖望、爱范儿刘学文</span>
-    <span><em>发布</em>12 月 29 日 17:31</span></div><p class="lead">12 月 28 日，极飞科技创始人兼 CEO 彭斌在极飞超级农场发布农业机器人订阅计划，农户可以按约定使用设备。财新次日披露，X150 无人机套装约 5.35 万元起，订阅方案年费 1.6 万元，另交 1 万元可退押金，一年最多飞 300 小时。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="metrics"><div><b>1.6 万元</b><small>年度服务费</small></div><div><b>1 万元</b><small>可退押金</small></div><div><b>300 小时</b><small>全年飞行上限</small></div><p class="hook">来源为财新披露的 X150 订阅示例。押金可退，不计入年费。</p></div><div class="calc" hidden><label for="flight">每年飞行　<b></b></label><input type="range" min="10" max="300" step="5" value="200" id="flight"><div><span>10 小时</span><span>300 小时</span></div><output for="flight"></output><small>按 16,000 元固定年费试算，不计可退押金及其他作业支出。</small></div><div class="part"><h4>一年飞多少小时才划算</h4><p>年费加押金，首年先要拿出 2.6 万元。只把年费摊到飞行时间里，飞满 300 小时约合每小时 53 元，只飞 100 小时就要 160 元。人工、转场和补能还要单算。</p></div><div class="part"><h4>谁把零散订单接起来</h4><p>极飞提供共享和专享两种服务。共享模式由当地运营商把几家农户的活排在一起。相邻地块凑成一趟能少跑几次车，可一旦大家都赶同一个晴天打药，谁先用机器就会影响续约。</p></div><div class="part"><h4>一个能小规模验证的机会</h4><p>先找一个乡镇的农服站，用一季作业单模拟跨村排班。统计每台机器每天实际飞行的时间、空跑里程以及错过农时的订单数。极飞尚未披露付费订阅量和续费率，运营商能赚多少仍待验证。</p></div><div class="refs"><a href="https://www.caixin.com/2026-12-29/102520166.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">财新 · 方祖望报道订阅价格<span class="out" aria-hidden="true">↗</span></a><a href="https://www.ifanr.com/1705128" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">爱范儿 · 刘学文解读农田场景<span class="out" aria-hidden="true">↗</span></a><a href="https://finance.eastmoney.com/a/202612293966741035.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">上海证券报 · 何治民介绍两种服务<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 7.2 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-<article id="s2" class="deep">
-    <div class="identity"><span class="num">02</span><div class="actor"><b>乐享科技旗下元点机器人（Zeroth）</b>
-    <span>创始人兼 CEO 郭人杰带队，面向家庭和机构开发陪伴机器人</span></div><div class="badge"><strong>交付追踪</strong></div></div>
-    <h3>元点 M1 下线 5,000 台，最先用起来的是机构客户</h3>
-    <div class="source"><span><em>来源</em><a href="https://finance.sina.com.cn/jjxw/2026-12-30/doc-inkfwiwn9451587.shtml" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">界面新闻、苏报融媒<span class="out" aria-hidden="true">↗</span></a></span><span><em>署名</em>界面新闻李家琦、苏报融媒朱亚蕾</span>
-    <span><em>发布</em>12 月 30 日 09:22</span></div><p class="lead">12 月 29 日，乐享科技在苏州为第 5,000 台元点 M1 人形机器人举行下线交付仪式。创始人郭人杰告诉界面新闻等媒体，当时已发货并投入运转的约有 2,000 台。据他披露，今年约九成业务来自机构，面向个人消费者的只有数百台。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="metrics"><div><b>5,000 台</b><small>仪式时累计下线</small></div><div><b>约 2,000 台</b><small>已发货且在运转</small></div><div><b>约九成</b><small>今年 B 端业务占比</small></div><p class="hook">前两项反映不同进度，不能相加。机构业务占比来自企业披露，未见独立终端销量数据。</p></div><div class="part"><h4>幼儿园用它做什么</h4><p>M1 主打家庭陪伴和成长记录，幼儿园先用上的是移动拍摄。郭人杰称，面向个人消费者的试销直到 11 月才启动。按他的预计，这批机器将在年底前发完，留在渠道的货还要一两个月才能卖出去。</p></div><div class="part"><h4>一条现场反馈比销量更具体</h4><p>杭州合作方派启的总经理李文杰说，机器人在幼儿园一天要用约八小时。部分园所夜间会断电，郭人杰提到，老师只好早到给机器充电，午休时还要再充一次。设备的续航直接改变了老师的工作安排。</p></div><div class="part"><h4>下一台机器谁会买</h4><p>如果要判断园所愿不愿意增购，可以连续四周记录每天可用时长、老师额外花在充电上的分钟数和每周实际使用天数。再问园长，解决哪一个问题后，他愿意给下一个班也配一台。</p></div><div class="refs"><a href="https://finance.sina.com.cn/jjxw/2026-12-30/doc-inkfwiwn9451587.shtml" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">界面新闻 · 李家琦采访郭人杰<span class="out" aria-hidden="true">↗</span></a><a href="https://app.suzhou-news.cn/news/300814316" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">苏报融媒 · 朱亚蕾现场报道<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 6.6 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-<article id="s3" class="brief">
-    <div class="identity"><span class="num">03</span><div class="actor"><b>1X Technologies</b>
-    <span>创始人兼 CEO Bernt Børnich 带队，开发家用人形机器人 NEO</span></div><div class="badge"><strong>小范围交付</strong></div></div>
-    <h3>1X 先把 NEO 交给了湾区亲友，其他预订家庭仍在等</h3>
-    <div class="source"><span><em>来源</em><a href="https://www.humanoidsdaily.com/news/1x-neo-deliveries-start-friends-family-developers-2027" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Humanoids Daily<span class="out" aria-hidden="true">↗</span></a></span><span><em>署名</em>Pontus Armini</span>
-    <span><em>发布</em>12 月 30 日 02:00</span></div><p class="lead">12 月 29 日，1X 创始人 Bernt Børnich 在公开信中确认，首批 NEO 已交到旧金山湾区提前预订的团队亲友手里。公司未披露台数。开发者要等到 2027 年，除预订外还得通过申请，其他预订家庭暂时没有确定的收货日期。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="part"><h4>家务做不完，谁接手</h4><p>1X 已从核心产品中移除由公司员工远程操控的专家模式。Humanoids Daily 查阅软件更新记录后发现，机主仍可用键盘、手柄或头显操作。要判断机器人能替家庭节省多少时间，还得统计机主接管的频率。</p></div><div class="part"><h4>为什么先在湾区交付</h4><p>1X 计划在洛杉矶开设服务中心后再把交付扩到当地。家用硬件团队可以先在一个服务半径内，跟踪每台每月上门次数、平均修复时间和每户净节省的家务时间，再决定下一座城市要配多少服务人员。</p></div><div class="refs"><a href="https://www.1x.tech/discover/1x-2026-update" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">1X · 创始人公开信与分批交付安排<span class="out" aria-hidden="true">↗</span></a><a href="https://www.humanoidsdaily.com/news/1x-neo-deliveries-start-friends-family-developers-2027" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Humanoids Daily · Pontus Armini 报道<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 5.0 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-</section>
-<section class="news" id="group2"><div class="sectionhead"><span class="sid">02</span><h2>具身智能与前沿技术</h2><small>2 条</small></div>
-<article id="s4" class="deep">
-    <div class="identity"><span class="num">04</span><div class="actor"><b>小米机器人团队</b>
-    <span>研发通用机器人模型，在小米汽车工厂测试自动折箱</span></div><div class="badge"><strong>工厂实测</strong></div></div>
-    <h3>两台机器人折了 3,294 个料箱，小米把测试搬进汽车工厂</h3>
-    <div class="source"><span><em>来源</em><a href="https://robotics.xiaomi.com/zh/xiaomi-robotics-2.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">小米机器人团队 · IT 之家报道<span class="out" aria-hidden="true">↗</span></a></span>
-    <span><em>发布</em>12 月 30 日 14:18</span></div><p class="lead">12 月 30 日，小米机器人团队发布通用机器人模型 Xiaomi-Robotics-2。按小米披露的工厂测试，两台机器人在小米汽车超级工厂连续自主作业 20 小时，合计折叠 3,294 个料箱。折算下来，这个工位平均每小时处理约 165 个料箱。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="metrics"><div><b>2 台</b><small>参与折箱测试</small></div><div><b>20 小时</b><small>连续作业时长</small></div><div><b>约 165 箱</b><small>整个工位每小时</small></div><p class="hook">按 3,294 箱除以 20 小时计算。小米未披露完整接管次数与外部客户运行成本。</p></div><div class="part"><h4>换一个工位还要教多久</h4><p>折箱测试用仿真样本专门微调过。小米另做了六项复杂操作测试，平均每项用不到两小时的微调数据，达到上一代模型使用五倍数据时的表现。这里说的是样本时长，现场调试还要另算。小米还展示过用同一套模型完成 200 多项开放任务，工厂折箱另做了训练，不能把两次测试并作一次。</p></div><div class="part"><h4>工厂会怎么验收</h4><p>这组数字来自小米自有工厂。客户评估替换现有产线时，还需要知道每千箱有多少次卡顿、几次要人来处理、折坏了多少个箱子。即使平均速度够快，频繁停线也会吃掉节省的工时。</p></div><div class="part"><h4>下一步值得测什么</h4><p>让同一套设备换一种尺寸的料箱，记录从拿到样品到连续跑完一个班次用了多久。把示范采集、夹具改造和现场调试的工时分开算，才能判断客户为第二个工位还要付多少钱。</p></div><div class="refs"><a href="https://robotics.xiaomi.com/zh/xiaomi-robotics-2.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">小米机器人官方项目页<span class="out" aria-hidden="true">↗</span></a><a href="https://www.ithome.com/1/049/685.htm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">IT 之家 · 12 月 30 日报道<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 6.7 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-<article id="s5" class="brief">
-    <div class="identity"><span class="num">05</span><div class="actor"><b>FMC3 Robotic Service 与两所高校</b>
-    <span>Heliang Pu 等研究者与上海交通大学、中国人民大学合作研究双臂操作</span></div><div class="badge"><strong>实机研究</strong></div></div>
-    <h3>机器人插不准管子，研究团队专门录了一批纠错动作</h3>
-    <div class="source"><span><em>来源</em><a href="https://arxiv.org/abs/2612.46009" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">arXiv · 预印本<span class="out" aria-hidden="true">↗</span></a></span><span><em>署名</em>Heliang Pu、Yeyi Chen、Yunpeng Xiong、Hao Yin、Dong Huang、Cheng Wang、Limeng Wang、Cheng Chi</span>
-    <span><em>发布</em>12 月 30 日 13:00</span></div><p class="lead">研究人员在 RoboSynChallenge 双臂操作比赛中遇到了一个问题。教机器人插管时，示范程序的对准偏差中位数只有 0.8 毫米，跟着它学的机器人却偏了约 7.1 毫米。机器人看过许多一次插准的示范，轮到自己出错，几乎没见过如何补救。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="part"><h4>把偏差留给机器人处理</h4><p>团队测量了每个任务的典型偏差，刻意让示范程序偏开，再按物体实际位置纠正。训练时遮掉故意走偏的动作，保留后面恢复的步骤。这让团队能针对常见错误补充样本。</p></div><div class="part"><h4>实机成绩怎么读</h4><p>作者报告，十项双臂任务的实机决赛共尝试 200 次，成功 156 次。团队还改了仿真环境、训练流程和动作执行，无法把全部效果归给纠错示范。比赛也没有给出工厂每班需要几次人工接管。</p></div><div class="part"><h4>下一批示范录什么</h4><p>让现场工程师从十次人工接管里找出最常见的偏差。用相同工时分别录制标准动作和纠错动作，在同一批工件上比较每百件接管次数。这个数字能帮助估算一个人可以同时照看多少台设备。</p></div><div class="refs"><a href="https://arxiv.org/html/2612.46009v1" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">论文全文与实验设计<span class="out" aria-hidden="true">↗</span></a><a href="https://arxiv.org/abs/2612.46009" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">arXiv · 预印本<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 7.2 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-</section>
-<section class="news" id="group3"><div class="sectionhead"><span class="sid">03</span><h2>AI、大模型与智能体</h2><small>6 条</small></div>
-<article id="s6" class="brief">
-    <div class="identity"><span class="num">06</span><div class="actor"><b>OpenAI · Codex 团队</b>
-    <span>为软件开发者提供代码生成、运行和预览工具</span></div><div class="badge"><strong>媒体体验</strong></div></div>
-    <h3>OpenAI 把应用预览带到手机，设计评审可以提前了</h3>
-    <div class="source"><span><em>来源</em><a href="https://www.ifanr.com/1705161?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">爱范儿<span class="out" aria-hidden="true">↗</span></a></span><span><em>署名</em>张子豪</span>
-    <span><em>发布</em>12 月 29 日 17:15</span></div><p class="lead">据爱范儿 12 月 29 日的体验报道，OpenAI 在 Codex Cloud 中加入 iPhone 和 iPad 应用的交互预览。用户描述需求后，可以在手机上打开私密链接，点按钮、切换页面，再把修改意见交给 Codex。记者实测时遇到过重新登录的情况。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="part"><h4>原型走到了哪一步</h4><p>报道指出，当时的浏览器预览只支持部分 SwiftUI 功能。把原生应用装进手机仍要完成构建、签名和安装。摄像头、推送等依赖真机的体验，也需要在相应设备上另测。</p></div><div class="part"><h4>把第一次评审提前</h4><p>例如为门店做一套盘点工具，让店长在货架旁直接点一遍“扫错条码、改数量、交班”。团队可以在正式开发前记录用户卡在哪一步，比较可点击原型与静态设计稿分别发现了几处流程问题。</p></div><div class="refs"><a href="https://www.ifanr.com/1705161?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">爱范儿<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 6.8 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-<article id="s7" class="brief">
-    <div class="identity"><span class="num">07</span><div class="actor"><b>Kanti AI</b>
-    <span>面向小型设备的离线语音合成项目</span></div><div class="badge"><strong>开源项目</strong></div></div>
-    <h3>Kanti 把语音合成装进 254 KB，小设备开口要等多久？</h3>
-    <div class="source"><span><em>来源</em><a href="https://github.com/kantiai/kanti-tts" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Kanti AI 代码仓 · Show HN<span class="out" aria-hidden="true">↗</span></a></span><span><em>署名</em>saretup</span>
-    <span><em>发布</em>12 月 29 日 22:34</span></div><p class="lead">12 月 29 日，Kanti AI 团队用账号 saretup 在 Hacker News 介绍 Kanti Tiny。它把英文语音合成引擎、模型、词典和规则装进 254 KB，采用 Apache 2.0 许可。设备只用 CPU 就能离线朗读文字，当前提供一种英文音色。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="part"><h4>能装进去，多久能开口</h4><p>团队报告，ESP32-C3 需要约 6 秒才能合成 1 秒语音，演示视频剪掉了等待。贡献者 Nico Cesar 在 ESP32-P4 上使用双核和向量加速，把同样长度的合成耗时降到了约 0.5 秒。</p></div><div class="part"><h4>哪种设备值得换掉录音</h4><p>只有十几句固定提示的设备，预录语音就能胜任。更适合试用的是经常变动的货架号、工单编号和设备状态。用实际芯片对比首词等待时间、编号听错率和功耗，再决定节省的存储空间值不值得。</p></div><div class="refs"><a href="https://github.com/kantiai/kanti-tts" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">源码与实机数据<span class="out" aria-hidden="true">↗</span></a><a href="https://news.ycombinator.com/item?id=51104266" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">团队发布与讨论<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 7.0 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-<article id="s8" class="brief">
-    <div class="identity"><span class="num">08</span><div class="actor"><b>深度操作系统社区（deepin）</b>
-    <span>开源 Linux 桌面系统开发方</span></div><div class="badge"><strong>正式发布</strong></div></div>
-    <h3>deepin 27 让用户从截图直接提取表格，采购核价还差一步</h3>
-    <div class="source"><span><em>来源</em><a href="https://www.ithome.com/1/049/594.htm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">IT之家<span class="out" aria-hidden="true">↗</span></a></span>
-    <span><em>发布</em>12 月 30 日 11:40</span></div><p class="lead">12 月 30 日，深度操作系统社区发布 deepin 27 正式版。桌面助手“小 U 同学”可以在侧栏查阅和操作网页，也可以接入 Chrome 等浏览器。系统还提供本地语音转写、截图表格识别，识别出的行列可以直接粘贴进 Excel 或 WPS。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="part"><h4>一张报价单里的机会</h4><p>采购员常把供应商发来的报价截图逐行敲进表格。现在系统能先做提取，创业团队可以继续解决型号匹配、计量单位换算、找出异常涨价和保留原图便于复核等问题。</p></div><div class="part"><h4>本地处理的范围</h4><p>报道提到语音输入和截图识别可离线运行，不能由此推断整个助手都在本地工作。企业试用时可拿一批脱敏报价单，检查跨页错行、数字识别错误以及每张单据的复核时间。</p></div><div class="refs"><a href="https://www.deepin.org.cn/2026/12/30/deepin-27.0.0-release-notes/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">deepin 27 发布说明<span class="out" aria-hidden="true">↗</span></a><a href="https://www.ithome.com/1/049/594.htm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">IT之家<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 6.8 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-<article id="s9" class="brief">
-    <div class="identity"><span class="num">09</span><div class="actor"><b>openPangu 与昇腾 CANN 团队</b>
-    <span>一方提供大模型与工程实践，另一方提供昇腾计算平台的软件工具</span></div><div class="badge"><strong>代码公开</strong></div></div>
-    <h3>openPangu 公开六个代码仓，披露推理服务提速条件</h3>
-    <div class="source"><span><em>来源</em><a href="https://www.ithome.com/1/049/681.htm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">IT 之家 · 据昇腾 CANN 团队<span class="out" aria-hidden="true">↗</span></a></span>
-    <span><em>发布</em>12 月 30 日 14:03</span></div><p class="lead">12 月 30 日，昇腾 CANN 团队公布 openPangu 在昇腾 950 和 A3 上的训练、推理和智能体工程实践。六个代码仓涵盖训练系统、推理服务、强化学习、沙箱等环节，企业团队可以挑出一个环节复测。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="part"><h4>用户第一眼看到的变化</h4><p>在团队披露的 Work 场景中，发出请求到模型开始返回内容的时间从 2.504 秒缩短到 0.460 秒。对话产品里，这段等待决定了用户点完发送后盯着空白界面多久。</p></div><div class="part"><h4>别漏掉缓存条件</h4><p>报道同时提到约 94% 的前缀缓存命中率。大批请求可以复用已经算过的内容。在同一台机器上，分别测反复查询同一份文档和每次换新文档两种场景，再比较最慢 5% 请求的等待时间。</p></div><div class="refs"><a href="https://gitcode.com/openpangu/openPangu-training-system" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">openPangu 训练代码<span class="out" aria-hidden="true">↗</span></a><a href="https://gitcode.com/openpangu/openPangu-inference-system" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">openPangu 推理代码<span class="out" aria-hidden="true">↗</span></a><a href="https://www.ithome.com/1/049/681.htm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">IT 之家 · 据昇腾 CANN 团队<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 7.5 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-<article id="s10" class="brief">
-    <div class="identity"><span class="num">10</span><div class="actor"><b>摩尔线程 · 张建中</b>
-    <span>国产 GPU 厂商，张建中为公司创始人</span></div><div class="badge"><strong>新品发布</strong></div></div>
-    <h3>摩尔线程把 96 GB 显存装进桌面显卡，仍有模型得借内存</h3>
-    <div class="source"><span><em>来源</em><a href="https://www.ifanr.com/1705261?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">爱范儿<span class="out" aria-hidden="true">↗</span></a></span><span><em>署名</em>郑廷旭</span>
-    <span><em>发布</em>12 月 29 日 15:00</span></div><p class="lead">12 月 29 日，张建中在 MUSA 开发者大会上介绍了摩尔线程的新产品。除面向服务器的 MTT S6000，公司还发布了一张配备 96 GB 显存的桌面显卡 MTT S180。对想把内部资料留在本地的小团队，后者值得单独看。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="part"><h4>96 GB 装得下多大的模型</h4><p>仅按每个参数 4 位粗算，2,840 亿个参数就要约 142 GB，运行时还要留出上下文空间。张建中也谈到用系统内存分担。多出一截显存，并不能保证长文档问答足够快。</p></div><div class="part"><h4>送测时把软件一起交过去</h4><p>厂商宣称已适配 llama.cpp 和 vLLM 等工具。做本地交付的团队可以挑一份长合同、一组并发请求和客户正在用的推理程序，记录安装到出首个答案花了多久、稳定运行一小时后的速度，以及遇到了哪些不兼容。</p></div><div class="refs"><a href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12788744&amp;stockid=688795" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">摩尔线程产品公告 · 新浪财经转载<span class="out" aria-hidden="true">↗</span></a><a href="https://www.ifanr.com/1705261?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">爱范儿<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 7.3 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-<article id="s11" class="brief">
-    <div class="identity"><span class="num">11</span><div class="actor"><b>Unsloth 团队 · 阿里千问</b>
-    <span>Unsloth 负责压缩与本地推理优化，千问提供原始模型</span></div><div class="badge"><strong>开源工具</strong></div></div>
-    <h3>Unsloth 压缩千问模型，小文件和高速度来自两套配置</h3>
-    <div class="source"><span><em>来源</em><a href="https://www.ithome.com/1/049/661.htm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">IT 之家 · 据 Wccftech 与 Unsloth<span class="out" aria-hidden="true">↗</span></a></span>
-    <span><em>发布</em>12 月 30 日 12:57</span></div><p class="lead">Unsloth 发布 Dynamic 3.5 量化版本，把千问 Qwen4-35B-A3B 做成多个可下载文件。量化会减少保存模型参数所需的位数。团队按各层对精度损失的敏感程度选择压缩幅度，给本地应用开发者提供了多种取舍。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="part"><h4>别把两项最好成绩拼到一起</h4><p>报道中约 15.7 GB 指较小的 Q2 版本，另有组件未计入。每秒最高约 450 个词元是团队使用约 24.5 GB 的 Q4 版本、自家推理引擎和 RTX 5090 报出的结果。两组数据来自不同配置。</p></div><div class="part"><h4>先算一份文件要处理多久</h4><p>用实际客户的电脑，把相同的二十份文档分别交给两个版本。对比内存峰值、完成整份提取的时间和需要人工修正的字段数。文件更小能减少下载和部署压力，复核成本则取决于准确率。</p></div><div class="refs"><a href="https://www.ithome.com/1/049/661.htm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">IT 之家 · 据 Wccftech 与 Unsloth<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 7.2 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-</section>
-<section class="news" id="group4"><div class="sectionhead"><span class="sid">04</span><h2>创业项目与商业模式</h2><small>4 条</small></div>
-<article id="s12" class="deep">
-    <div class="identity"><span class="num">12</span><div class="actor"><b>Nuko · Tapdig Soltanov</b>
-    <span>浏览器动效编辑器的开发者，经营主体为阿塞拜疆个体经营者</span></div><div class="badge"><strong>独立产品</strong></div></div>
-    <h3>Nuko 免费开放全部模板，把收费点放在交付那一步</h3>
-    <div class="source"><span><em>来源</em><a href="https://www.producthunt.com/products/nuko" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Product Hunt<span class="out" aria-hidden="true">↗</span></a></span><span><em>署名</em>Tapdig Soltanov</span>
-    <span><em>发布</em>12 月 29 日 14:38</span></div><p class="lead">12 月 29 日，开发者 Tapdig Soltanov 在 Product Hunt 发布 Nuko。设计师或市场人员可以在浏览器里选模板、替换品牌素材，也能接入自己的 ChatGPT 或 Claude，让 AI 直接修改当前工程。做好的动效可以嵌入网页，或导出为视频和图片。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="metrics"><div><b>720p</b><small>免费档带水印</small></div><div><b>4K</b><small>Pro 导出上限</small></div><div><b>15 美元</b><small>优惠期后月费</small></div><p class="hook">依据 Nuko 公开价目表。用户另付所接入 AI 服务的订阅费用。</p></div><div class="part"><h4>从免费创作到付费交付</h4><p>所有模板免费，每周可调用 100 次编辑工具，免费导出上限为 720p，带水印。Pro 去水印，最高支持 4K、60 帧。月付前三个月每月 7.50 美元，之后每月 15 美元，年付 120 美元。</p></div><div class="part"><h4>客户的标志能锁住吗</h4><p>发布页上有用户担心 AI 改动锁定图层。作者回复，图层锁目前仅能拦住手动编辑。AI 能看到锁定标记，仍可修改该层。对品牌团队来说，允许哪些元素被改动，直接决定能否放心把模板交给同事。</p></div><div class="part"><h4>谁会为交付买单</h4><p>用户自备 AI 订阅，Nuko 主要靠编辑和交付功能区分价格。可以分别记录首次导出、尝试去水印和第二次交付时的升级比例，判断一次性项目能否带来长期订阅。公开页面未披露付费人数。</p></div><div class="refs"><a href="https://www.producthunt.com/products/nuko" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">发布页与开发者答疑<span class="out" aria-hidden="true">↗</span></a><a href="https://nuko.design/pricing" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Nuko 定价<span class="out" aria-hidden="true">↗</span></a><a href="https://nuko.design/legal" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">运营主体与使用条款<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 7.3 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-<article id="s13" class="brief">
-    <div class="identity"><span class="num">13</span><div class="actor"><b>SaaStr · Jason Lemkin 与 Amelia Lerutte</b>
-    <span>企业软件创业社区的创始人与首席 AI 官</span></div><div class="badge"><strong>创始人复盘</strong></div></div>
-    <h3>SaaStr 的智能体接手催款后，逾期发票占比从 56% 降至 8%</h3>
-    <div class="source"><span><em>来源</em><a href="https://www.saastr.com/we-grew-revenue-60-this-year-with-3-humans-and-21-agents-what-worked-what-didnt-and-what-changed/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">SaaStr<span class="out" aria-hidden="true">↗</span></a></span><span><em>署名</em>Jason Lemkin</span>
-    <span><em>发布</em>12 月 29 日 23:00</span></div><p class="lead">12 月 29 日，SaaStr 创始人 Jason Lemkin 复盘三人团队用智能体 10K 跟进回款。首席 AI 官 Amelia Lerutte 负责把合同、开票和催收串起来。团队称，逾期发票占比从 56% 降至 8%，逾期发票平均迟付时间从 17 天缩短到 6 天。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="part"><h4>审批留给谁</h4><p>10K 从合同中提取账期，补齐联系人。按团队另一篇复盘的描述，Amelia 会在发票发出前审批，系统随后按约定节点提醒客户。创始人称出现过一次错票。团队没有披露全部发票的数量，无法据此计算错票率。</p></div><div class="part"><h4>1,600 小时花在哪里</h4><p>Lemkin 估计，两人今年为 10K 投入超过 1,600 小时，包含实际使用、复核和调整，覆盖销售与财务等多项工作。SaaStr 当年营收增长还受赞助商需求影响，单靠这些数字算不出催收功能的回报。</p></div><div class="part"><h4>先找迟付的原因</h4><p>想把催收做成产品，可以先请财务拿出最近二十张逾期发票，按漏跟进、缺验收材料和金额争议分类。只对第一类测试提醒，比较每张发票的人工复核时间、误催次数和下一账期的逾期比例。</p></div><div class="refs"><a href="https://www.saastr.com/we-grew-revenue-60-this-year-with-3-humans-and-21-agents-what-worked-what-didnt-and-what-changed/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">创始人年度复盘<span class="out" aria-hidden="true">↗</span></a><a href="https://www.saastr.com/we-went-from-30-ai-agents-to-21-and-6-do-most-of-the-work-our-top-10-learnings-from-a-full-year-the-agents-021/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">开票流程与统计口径<span class="out" aria-hidden="true">↗</span></a><a href="https://www.saastr.com/it-took-us-1600-hours-to-build-our-ai-vp-of-revenue-who-on-your-team-has-1600-hours/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">1,600 小时如何计算<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 7.0 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-<article id="s14" class="brief">
-    <div class="identity"><span class="num">14</span><div class="actor"><b>Catch · Kevin Michaluk 与 Robert Kao</b>
-    <span>手机通话应用 Catch 的两位联合创始人</span></div><div class="badge"><strong>邀请试用</strong></div></div>
-    <h3>Catch 等两个人都有空，才让两边的手机同时响起</h3>
-    <div class="source"><span><em>来源</em><a href="https://www.theverge.com/tech/1062735/catch-app-phone-calls-clicks" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">The Verge<span class="out" aria-hidden="true">↗</span></a></span><span><em>署名</em>Allison Johnson</span>
-    <span><em>发布</em>12 月 29 日 22:00</span></div><p class="lead">12 月 29 日，Kevin Michaluk 和 Robert Kao 的团队推出通话应用 Catch。用户可以只对家人、朋友或同事中的某一组开放自己的空闲状态。想跟暂时没空的人通话时，先留个通话请求，等双方都愿意接听，应用会同时拨响两部手机。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="part"><h4>谁需要先装应用</h4><p>公司称 iPhone 和 Android 版均可免费下载，开始使用要申请邀请码。双方都安装时，通话走网络。拨给还没加入的联系人，应用会交还给系统拨号器，双方自动匹配空闲时间的优势也就没了。</p></div><div class="part"><h4>怎么衡量有没有用</h4><p>先从经常错过彼此来电的异地家庭做测试。记录发出请求后一天内真正接通的比例，再看第二周还有多少家庭主动开放空闲状态。若接通增加却很快没人更新状态，产品仍然给用户增加了一项待办。</p></div><div class="refs"><a href="https://www.theverge.com/tech/1062735/catch-app-phone-calls-clicks" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">The Verge 报道<span class="out" aria-hidden="true">↗</span></a><a href="https://www.globenewswire.com/news-release/2026/12/29/3428046/0/en/catch-makes-the-phone-app-smart.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">公司发布稿<span class="out" aria-hidden="true">↗</span></a><a href="https://letscatch.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Catch 官网<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 5.9 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-<article id="s15" class="brief">
-    <div class="identity"><span class="num">15</span><div class="actor"><b>Simon Willison 与 Alex Garcia</b>
-    <span>Datasette 开源数据工具的开发者与协作者</span></div><div class="badge"><strong>产品推广</strong></div></div>
-    <h3>Datasette 连发 25 支演示视频，开发者决定改回按需发布</h3>
-    <div class="source"><span><em>来源</em><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Simon Willison 个人博客<span class="out" aria-hidden="true">↗</span></a></span><span><em>署名</em>Simon Willison</span>
-    <span><em>发布</em>12 月 30 日 04:24</span></div><p class="lead">12 月 1 日到 25 日，两位开发者每天用一条短视频演示 Datasette 的一个功能。Willison 做了 22 条，Garcia 做了 3 条。12 月 29 日的复盘里，Willison 写道，全套视频当时累计播放 20,164 次，每条播放中位数是 647 次。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="part"><h4>这种发布方式为什么没打算照搬</h4><p>Willison 把录屏、删掉重复片段、补文字说明整理成固定流程。熟练后最快半小时就能完成五分钟内容。他计划以后跟着功能发布安排演示，分散到全年。播放量没有告诉他多少人真正用上了产品。</p></div><div class="part"><h4>独立开发者可以少拍一点</h4><p>先挑三条反复出现的客服问题，分别做一分钟演示，放进对应的操作界面。记录用户看完后能否独立完成任务、相同工单有没有减少。即使观看量很小，也能判断视频是否节省了支持时间。</p></div><div class="refs"><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Simon Willison 个人博客<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 7.0 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-</section>
-<section class="news" id="group5"><div class="sectionhead"><span class="sid">05</span><h2>科技与互联网重大事件</h2><small>1 条</small></div>
-<article id="s16" class="brief">
-    <div class="identity"><span class="num">16</span><div class="actor"><b>国家发展改革委、财政部</b>
-    <span>2027 年设备更新和消费品以旧换新政策的联合发文部门</span></div><div class="badge"><strong>政策原文</strong></div></div>
-    <h3>扫地和擦窗机器人纳入补助，每件最高 500 元</h3>
-    <div class="source"><span><em>来源</em><a href="https://www.ithome.com/1/049/675.htm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">IT 之家 · 据国家发展改革委公告<span class="out" aria-hidden="true">↗</span></a></span>
-    <span><em>发布</em>12 月 30 日 13:39</span></div><p class="lead">国家发展改革委 12 月 30 日通报，2027 年第一批消费品以旧换新资金 400 亿元已下达。新政策将家庭清洁机器人列入支持范围。通知附件明确列出扫地机器人和擦窗机器人，这笔资金还覆盖其他消费品类。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="calc" hidden><label for="retail">假设售价　<b></b></label><input type="range" min="500" max="6500" step="50" value="3000" id="retail"><div><span>500 元</span><span>6500 元</span></div><output for="retail"></output><small>按 15% 计算，每件封顶 500 元。实际以当地实施细则和购买资格为准。</small></div><div class="part"><h4>价格在哪个区间改变</h4><p>按通知附件，补助比例为售价的 15%，每件最高 500 元，每人每类最多一件。举例看，售价 2,999 元对应约 450 元，3,999 元则触及 500 元上限。两档价格相差 1,000 元，补助差额只有约 50 元。</p></div><div class="part"><h4>新品立项时别把品类算宽了</h4><p>上述条款列出的是两类清洁机器人。陪伴、拍摄和通用人形产品的团队，不能据此预估自己也能拿到同一补助。做清洁产品的团队则可以比较同渠道两档机型的实际成交价、退货率和售后成本，判断哪种配置更能留住用户。</p></div><div class="refs"><a href="https://www.ndrc.gov.cn/xwdt/dt/sjdt/202612/t20261230_1410936.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">首批资金公告<span class="out" aria-hidden="true">↗</span></a><a href="https://www.ndrc.gov.cn/xwdt/tzgg/202612/t20261229_1410919_ext.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">两部门通知<span class="out" aria-hidden="true">↗</span></a><a href="https://www.ndrc.gov.cn/xwdt/tzgg/202612/P020261229674372709351.pdf" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">补助标准原件（PDF）<span class="out" aria-hidden="true">↗</span></a><a href="https://www.ithome.com/1/049/675.htm" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">IT 之家 · 据国家发展改革委公告<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 6.6 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-</section>
-<section class="news" id="group6"><div class="sectionhead"><span class="sid">06</span><h2>今日有趣发现</h2><small>2 条</small></div>
-<article id="s17" class="brief">
-    <div class="identity"><span class="num">17</span><div class="actor"><b>Jay Kadam · Trinkets</b>
-    <span>独立项目 Trinkets 的创建者</span></div><div class="badge"><strong>免费工具</strong></div></div>
-    <h3>Trinkets 把动画插图和生成它的提示词放在一起</h3>
-    <div class="source"><span><em>来源</em><a href="https://www.producthunt.com/products/trinkets" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Product Hunt<span class="out" aria-hidden="true">↗</span></a></span><span><em>署名</em>Jay Kadam</span>
-    <span><em>发布</em>12 月 29 日 15:28</span></div><p class="lead">Jay Kadam 在 Product Hunt 发布免费工具 Trinkets。它让开发者在 Claude Code 或 Codex 中生成小型 SVG 动画插图。网站把样例和对应提示词放在一起，用户可以挑一张喜欢的图，带回自己的开发工具里改。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="part"><h4>给开发者一个可改的起点</h4><p>传统图标库让用户挑一张图下载。Trinkets 连同提示词一起展示，让用户沿着原样例继续改颜色、动作和节奏。开发者做空白页面、上传成功提示或帮助文档时，可以把这一步留在代码编辑器里。</p></div><div class="part"><h4>免费发布后看什么</h4><p>先看有多少人从画廊复制提示词，真正把生成的插图放进产品，一周后又来做第二张。若有固定复用需求，再试团队统一配色和动效规范。发布页没有披露收入或活跃用户。</p></div><div class="refs"><a href="https://drawtrinkets.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">动画样例画廊<span class="out" aria-hidden="true">↗</span></a><a href="https://github.com/j4yke/trinkets" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">GitHub 代码仓<span class="out" aria-hidden="true">↗</span></a><a href="https://www.producthunt.com/products/trinkets" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Product Hunt<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 6.8 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-<article id="s18" class="brief">
-    <div class="identity"><span class="num">18</span><div class="actor"><b>John Leitch</b>
-    <span>把 Windows 3.1 移植到浏览器的开发者</span></div><div class="badge"><strong>网页演示</strong></div></div>
-    <h3>John Leitch 把 Windows 3.1 搬进浏览器，点开网页就能试</h3>
-    <div class="source"><span><em>来源</em><a href="https://john-leitch.github.io/win31.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Show HN · 作者演示页<span class="out" aria-hidden="true">↗</span></a></span><span><em>署名</em>JohnLeitch</span>
-    <span><em>发布</em>12 月 29 日 23:16</span></div><p class="lead">12 月 29 日，开发者 John Leitch 在 Hacker News 展示了浏览器里的 Windows 3.1。他借助 Opus 5.6 把系统界面和部分应用移植到了 WebAssembly。用户打开网页就能试用，无需先在电脑上配置模拟器或虚拟机。</p>
-    <details open><summary>展开分析与原文</summary><div class="body"><div class="part"><h4>能体验到哪一步</h4><p>作者称，应用、声音、打印和串口通信等功能大多能工作，同时明确提醒实际生产环境仍不宜使用。演示重现了部分旧软件的体验，不能据此推断任意一款旧版 Windows 程序都能直接运行。</p></div><div class="part"><h4>给工业软件做个小入口</h4><p>可以先挑旧系统里客户最常用的一项操作，例如打开一份脱敏图纸、修改尺寸、导出结果，做成免安装的网页试用。让老用户拿同一份文件逐项核对输出，再判断是否值得投入整套系统迁移。</p></div><div class="refs"><a href="https://john-leitch.github.io/win31.html" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">网页演示<span class="out" aria-hidden="true">↗</span></a><a href="https://news.ycombinator.com/item?id=51104864" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">作者发布帖<span class="out" aria-hidden="true">↗</span></a><span class="score">选题评分 6.4 / 10</span></div></div><button type="button" class="readmore" hidden>收起分析 ↑</button></details></article>
-</section>
-<section id="end" class="end"><h2>产品与创业启发</h2><ol>
-<li>做机器人交付，先去问客户上周哪次故障让整条线停了最久。把等待、接管和重新调试的时间分开，就能看出下一个产品该解决哪一步。</li>
-<li>设计订阅前，拿到客户上个季度的真实使用记录。极飞要看飞行小时，Nuko 要看正式交付的次数。使用最少的那个月，客户还愿意续费吗？</li>
-<li>挑出产品里最容易产生争议的自动操作。Nuko 的锁定图层和 SaaStr 的发票审批都提示了同一件事，团队应该先确定哪些修改需要人点头，再测自动化节省的时间。</li>
-</ol></section></main></div><div class="endrow"><b>Shirzat Daily</b><p>Horizon · 同批资料修订版。285 条采集记录中预选 49 条重新评分，剔除 2 条原始公告早于本期的转载后，按门槛与名额入选 18 条。发布时间取自本批对应来源，补充资料另列。厂商测试和创始人自述均保留出处，产品分析与验证建议为编辑判断。</p>
-    <a href="#top">回到顶部 ↑</a></div></div><script>
-'use strict';
-const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
-const stories=all('article'), tabs=all('.modes button'), query=$('#lookup'), bars=all('.news');
-$('#tools').hidden=false;
-function mode(scan){
-  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===(scan?'scan':'full'))));
-  stories.forEach(a=>{a.querySelector('details').open=!scan;});
-}
-tabs.forEach(b=>b.addEventListener('click',()=>mode(b.dataset.view==='scan')));
-function search(){
-  const q=query.value.trim().toLowerCase();
-  stories.forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(q));
-  bars.forEach(s=>{
-    const n=s.querySelectorAll('article:not([hidden])').length;
-    s.hidden=n===0;
-    const nav=document.querySelector('nav a[href="#'+s.id+'"]');
-    nav.hidden=s.hidden;nav.lastElementChild.textContent=n;
-    s.querySelector('.sectionhead small').textContent=n+' 条';
-  });
-  const count=stories.filter(x=>!x.hidden).length;
-  $('#hits').textContent=count+' 条';
-  $('#empty').hidden=count!==0;
-  $('#end').hidden=Boolean(q);
-  $('#endlink').hidden=Boolean(q);
-}
-query.addEventListener('input',()=>{search();if($('.tools').getBoundingClientRect().top<=1) window.scrollTo(0,window.scrollY+$('.layout').getBoundingClientRect().top-65)});
-$('#reset').onclick=()=>{query.value='';search();query.focus()};
-all('.quick a').forEach(a=>a.addEventListener('click',()=>{
-  query.value='';search();$(a.hash).querySelector('details').open=true;
-}));
-all('.readmore').forEach(btn=>btn.hidden=false);
-all('.readmore').forEach(btn=>btn.addEventListener('click',()=>{
-   const el=btn.closest('article');el.querySelector('details').open=false;
-   if(el.getBoundingClientRect().top<55)el.scrollIntoView({block:'start'});
-}));
-let last=[];
-window.addEventListener('beforeprint',()=>{last=all('details').map(x=>x.open);all('details').forEach(x=>x.open=true)});
-window.addEventListener('afterprint',()=>all('details').forEach((x,i)=>x.open=last[i]));
-all('.calc').forEach(c=>{
- const t=c.querySelector('input'), o=c.querySelector('output'), val=c.querySelector('b');
- function update(){
-   const v=Number(t.value), flight=t.id==='flight';
-   val.textContent=v.toLocaleString('zh-CN')+(flight?' 小时':' 元');
-   const amount=flight?16000/v:Math.min(v*.15,500);
-   o.textContent=(flight?'年费折合每小时 ':'按标准估算补助 ')+amount.toFixed(2)+' 元';
- }
- t.addEventListener('input',update);update();c.hidden=false;
-});
-</script></body></html>
+<div class="actions"><a class="cta" href="2026-12-30/">阅读本期 <svg aria-hidden="true" class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<span class="numbers">18 条资讯 · 4 篇重点</span></div></div>
+<svg class="print" viewBox="0 0 600 395" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none">
+<defs>
+ <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><rect width="5" height="5" fill="#dce5d9"/><path stroke="#46746a" stroke-width="1.35" d="M1 0V5"/></pattern>
+ <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#f8f6f0"/></pattern>
+ <pattern id="window" width="14" height="21" patternUnits="userSpaceOnUse"><path fill="#9db5a8" d="M0 1h11v17H0z"/></pattern>
+ <pattern id="rollers" width="32" height="35" patternUnits="userSpaceOnUse"><path d="M-3 35L28 0M29 35L60 0" stroke="#0b433a" stroke-width="2"/></pattern>
+ <g id="wheel"><circle r="32" fill="#fbf8ef" stroke="#0b433a" stroke-width="4"/><circle r="24" fill="#0b433a"/><circle r="18" stroke="#e7e9d9" stroke-width="1.4"/><circle r="9" fill="#f8f6f0"/><path d="M-3-3h6v6h-6z" fill="#0b433a"/></g>
+ <g id="bin" stroke="#0b433a" stroke-width="2.8" stroke-linejoin="round">
+  <path fill="#f7f4e8" d="M0 0l36-16h89L90 0z"/>
+  <path fill="#dbe6d8" d="M0 0h90l-5 60H6z"/><path fill="url(#shade)" d="M90 0l35-16-6 57-34 19z"/>
+  <path stroke-width="1.8" d="M7 14h78M11 49h69M18 18l2 28m10-28 1 28m13-28v28m14-28-1 28m14-28-2 28m32-38-2 32m12-38-2 32"/>
+  <path d="M-2 0h95v8H-2zM93 0l34-16v7L93 8z" fill="#0b433a"/><rect x="30" y="10" width="30" height="10" rx="2" fill="#0b433a"/>
+ </g>
+</defs>
+<circle cx="421" cy="149" r="134" fill="#db5836"/>
+<circle cx="421" cy="149" r="134" fill="url(#dots)" opacity=".27"/>
+<path stroke="#f8f6f0" stroke-width="3" d="M309 193h260m-260 9h245m-245 10h231m-230 10h231m-230 10h231"/>
+<g stroke="#688e80" stroke-width="1.5" stroke-linejoin="round">
+ <path d="M7 197h18l48-29v29l48-29v29l48-29v29h35v-75h11v75h14v-57h11v57h35v51l61-33v21l50-22v30h83v-48h27l45-24v24l41-23v127H7" fill="#edf0e6"/>
+ <path fill="url(#window)" stroke="none" d="M26 211h155v37H26zm161 0h74v37h-74zm293 0h90v65h-90z"/>
+ <path d="M7 204h191m-191 53h268m-250 5v37m90-37v36m85-34v37m-197-1h594M49 179v-58h11v53m12 7v-40h11v45M45 128h19M201 132h17M23 96h88m-69-8h105m-50-8h90m45-13h-48m-65-9h73m320 34h76m-52 8h39M12 288h584"/>
+</g>
+<g fill="#f8f6f0" stroke="#0b433a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M19 307h558l-19 35H0z" fill="#e3e8dc"/><path d="M20 308h556l-19 34H1z" fill="url(#rollers)" stroke-width="1"/>
+ <path d="M1 342h557v22H1z" fill="#0b433a"/><path d="M7 347h544" stroke="#e4ebde" stroke-width="1.5"/>
+ <path d="M27 364v18h29v-18m44 0v18h27v-18m320 0v18h27v-18m37 0v18h27v-18" fill="url(#shade)" stroke-width="2"/>
+ <path d="M19 384h537m-500 6h170m86 0h151" stroke-width="2"/>
+ <path d="M363 297l25-17 94 1 28 20v16H360z" fill="url(#shade)"/>
+ <path d="M380 298v-24l23-20h64l22 23v21z"/>
+ <path d="M442 254h25l21 22v22h-35v-23z" fill="#0b433a"/>
+ <path d="M359 302h150m-118-21h46" stroke-width="3"/>
+ <path d="M362 79l65 18c30 9 44 26 45 47l2 94-36 4-7-111-64-15" fill="#0b433a"/>
+ <path d="M330 106l65-30 70 136-64 36z" fill="url(#shade)"/>
+ <path d="M301 96l57-37 47 60 38 99-57 17-33-82z"/>
+ <path d="M333 107l28-19 29 37 31 76-25 7-24-68z" fill="#0b433a"/>
+ <path d="M398 199l-23-61-28-33" stroke="#c3d7c9" stroke-width="2"/>
+ <path d="M372 273v-46c0-25 14-41 40-41h22c27 0 43 19 43 43v44z" fill="#0b433a"/>
+ <path d="M368 271v-43a43 43 0 0 1 86 0v43z" fill="#dbe6d8"/>
+ <path d="M160 137q-6-41 34-55l109-51q56-23 75 18" stroke-width="8"/>
+ <path d="M174 125q2-24 22-33l110-51q40-17 60 10" stroke-width="3"/>
+ <path d="M134 128l164-77 26 41-150 76-47-3z" fill="url(#shade)"/>
+ <path d="M119 133l185-89 19 43-168 69-36-1z"/>
+ <path d="M185 113l100-45 5 13-106 44z" fill="#0b433a"/>
+ <path d="M194 119l63-27" stroke="#dee7db" stroke-width="2"/>
+ <path d="M173 105l-16 9-1 54h-41v-43l13-10z" fill="#0b433a"/>
+ <path d="M107 180v-37a24 24 0 0 1 48 0v37z"/>
+ <path d="M116 181h30v16h-30z" fill="url(#shade)"/>
+ <path d="M85 219v-15l30-12h31l28 12v15h-9v-10l-20-6h-30l-21 6v10z" fill="#0b433a"/>
+ <circle cx="342" cy="74" r="44" fill="#0b433a"/><circle cx="325" cy="74" r="45"/>
+ <circle cx="130" cy="143" r="14" fill="#0b433a"/><circle cx="130" cy="143" r="6" fill="#f8f6f0" stroke="none"/>
+</g>
+<use href="#wheel" x="325" y="74"/><use href="#wheel" x="411" y="229"/>
+<path d="M319 74h12m80 149v12" stroke="#ce5130" stroke-width="5"/>
+<use href="#bin" transform="translate(70 221)"/><use href="#bin" transform="translate(202 267) scale(.99)"/>
+<g stroke="#b54025" stroke-width="2.5"><path d="M57 243H41m17-12-11-5m11 29-11 6M135 302v-12m-9 3v12m17-12v12"/></g>
+<path stroke="#0b433a" fill="#0b433a" d="M500 313h39l-6 6h-41zM10 316h30l-6 5H4z"/>
+</svg>
+</div>
+<section><div class="line"><h2>本期重点</h2><small>编号对应本期文章</small></div>
+<div class="leads"><a href="2026-12-30/#s1"><span class="num">01</span>
+<div><h3>极飞科技 · 按年租无人机划算吗？</h3><p>农户用得越少，分摊到每个飞行小时的年费越高。</p></div><svg aria-hidden="true" class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="2026-12-30/#s2"><span class="num">02</span>
+<div><h3>元点 M1 · 5,000 台下线之后</h3><p>创始人解释了出货、实际运转和家庭购买之间的差距。</p></div><svg aria-hidden="true" class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="2026-12-30/#s4"><span class="num">04</span>
+<div><h3>小米 · 20 小时的折箱测试</h3><p>把两台设备合计的工位产出，与跨任务能力分开看。</p></div><svg aria-hidden="true" class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="2026-12-30/#s12"><span class="num">12</span>
+<div><h3>Nuko · 独立开发者靠什么收费？</h3><p>用户自带 AI 订阅，付费后可以去水印、导出高清作品。</p></div><svg aria-hidden="true" class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section>
+<section><div class="line"><h2>按栏目阅读</h2><a class="back" href="2026-12-30/#end">产品与创业启发 <svg aria-hidden="true" class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<div class="topics"><a href="2026-12-30/#group1">机器人产品与商业落地<span>3 条</span><i>↗</i></a><a href="2026-12-30/#group2">具身智能与前沿技术<span>2 条</span><i>↗</i></a><a href="2026-12-30/#group3">AI、大模型与智能体<span>6 条</span><i>↗</i></a><a href="2026-12-30/#group4">创业项目与商业模式<span>4 条</span><i>↗</i></a><a href="2026-12-30/#group5">科技与互联网重大事件<span>1 条</span><i>↗</i></a><a href="2026-12-30/#group6">今日有趣发现<span>2 条</span><i>↗</i></a></div></section></main>
+<footer class="foot"><b>Shirzat Daily</b><a href="archive/">历史归档</a><a class="back" href="#top">回到顶部 ↑</a></footer>
+</div></body></html>
